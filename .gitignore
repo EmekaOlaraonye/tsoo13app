@@ -40,6 +40,9 @@ src/goods/
 src/team/
 src/home page/
 
+# Scratch space for the ffmpeg build scripts.
+.build/
+
 # Local secrets and keys
 .env.local
 .env

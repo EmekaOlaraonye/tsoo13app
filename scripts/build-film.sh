@@ -4,7 +4,11 @@ set -e
 
 FF="/c/Users/olara/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin/ffmpeg.exe"
 SRC="src/tsoo13"
-WORK="C:/Users/olara/AppData/Local/Temp/claude/c--Users-olara-Desktop-Tsoo13-13way-app/6fa590f5-1572-4a57-9885-88d2168729e7/scratchpad/film"
+# Scratch space for the intermediate clips. Was an absolute path into a
+# machine- and session-specific temp directory, which meant the script
+# only ever worked once, on one computer. Local and gitignored now;
+# override with WORK=... to put it somewhere else.
+WORK="${WORK:-.build/film}"
 OUT="public/film"
 
 rm -rf "$WORK"; mkdir -p "$WORK" "$OUT"
