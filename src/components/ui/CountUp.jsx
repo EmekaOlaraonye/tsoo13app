@@ -54,9 +54,18 @@ const CountUp = ({ value, duration = 1150, className, style }) => {
     );
   }
 
+  // The final value, rendered invisibly in the same cell, reserves the width
+  // the number will end at. Without it the box is as wide as whatever is in
+  // it right now — "0%" then "36%" then "100%" — so the stat and its label
+  // jump sideways on the way up. Reserving it here rather than with
+  // tabular figures alone, because the digit count changes too, and because
+  // Shrikhand is a display face that cannot be relied on to ship tnum.
   return (
-    <span ref={ref} className={className} style={style}>
-      <span aria-hidden="true">
+    <span ref={ref} className={className} style={{ display: 'inline-grid', ...style }}>
+      <span aria-hidden="true" style={{ gridArea: '1 / 1', visibility: 'hidden' }}>
+        {value}
+      </span>
+      <span aria-hidden="true" style={{ gridArea: '1 / 1' }}>
         {reduced ? target : counted}
         {suffix}
       </span>

@@ -193,14 +193,23 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-family: var(--font-display);
   text-transform: uppercase;
   line-height: 0.98;
-  letter-spacing: 0;
   font-weight: 400;
 }
 
-.display--xl { font-size: clamp(3rem, 9.5vw, 7.5rem); }
-.display--lg { font-size: clamp(2.5rem, 7vw, 5.25rem); }
-.display--md { font-size: clamp(1.9rem, 4.6vw, 3.25rem); }
-.display--sm { font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 0.95; }
+/* Optical tracking. A typeface is spaced by its designer for one size, and
+   for a display face that size is not 84px — set large, the letters drift
+   apart and the words stop reading as objects. Every step here was tracked
+   tighter as it got bigger and checked on the real page: at --lg, 0 is
+   visibly loose, -0.032em starts to crowd "TO HERE." and -0.022em is the
+   one that holds together without touching. The smaller steps need less,
+   and --sm carries white band lines over photographs, where tightening
+   costs legibility it cannot afford, so it barely moves.
+
+   This is the one change in this pass that touches every page at once. */
+.display--xl { font-size: clamp(3rem, 9.5vw, 7.5rem); letter-spacing: -0.028em; }
+.display--lg { font-size: clamp(2.5rem, 7vw, 5.25rem); letter-spacing: -0.022em; }
+.display--md { font-size: clamp(1.9rem, 4.6vw, 3.25rem); letter-spacing: -0.014em; }
+.display--sm { font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 0.95; letter-spacing: -0.006em; }
 
 .eyebrow {
   font-size: 0.72rem;
@@ -421,11 +430,19 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    Hero badges
    -------------------------------------------------------------------------- */
 
+/* Six taglines, and left to fill the full wrap they broke 5 + 1 at desktop
+   — five across and one stranded underneath, which reads as the row running
+   out of room rather than as a decision. Capped at a measure that breaks
+   them 3 + 3 instead, checked at 1440, 1280, 1100 and 900, where it holds at
+   3 + 3 the whole way down. Narrower than that and the viewport is doing the
+   wrapping anyway, so the cap stops applying on a phone. */
 .hero__badges {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.6rem;
+  max-width: 46rem;
+  margin-inline: auto;
   padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
   position: relative;
   z-index: 1;
@@ -2243,7 +2260,24 @@ textarea.input { resize: vertical; min-height: 130px; }
    -------------------------------------------------------------------------- */
 
 .stat__num { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 0.9; }
-.stat__label { font-size: 0.78rem; color: var(--ink-3); font-weight: 600; letter-spacing: 0.05em; margin-top: 0.35rem; }
+.stat__label {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-top: 0.35rem;
+  /* "The name people / ask for" against "Farm where it all / began" — three
+     labels of different lengths all breaking where the box happens to end.
+     Balanced, the two-line ones split evenly and the row stops looking
+     accidental. */
+  text-wrap: balance;
+}
+
+/* Lining, equal-width figures. Counting from 0 to 13 steps through 1 and 2
+   digit numbers, and with proportional figures the whole stat shuffles
+   sideways on every frame. CountUp reserves the final width so the box
+   never moves; this stops the digits shifting inside it. */
+.stat__num { font-variant-numeric: tabular-nums lining-nums; }
 
 .rule { height: 1px; background: var(--line); border: 0; }
 
