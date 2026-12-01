@@ -7,7 +7,7 @@ import logoMark from '../assets/13icon.png';
 import dotsThirteen from '../assets/13nb-cropped.png';
 
 const links = [
-  { label: 'How it grows', to: '/grows', dot: 'var(--c-green-lt)' },
+  { label: 'Growing', to: '/grows', dot: 'var(--c-green-lt)' },
   { label: 'Journey', to: '/journey', dot: 'var(--c-lime)' },
   { label: 'Goods', to: '/goods', dot: 'var(--c-red)' },
   { label: 'Team', to: '/team', dot: 'var(--c-yellow)' },

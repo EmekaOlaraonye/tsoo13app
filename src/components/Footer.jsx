@@ -7,7 +7,7 @@ const columns = [
   {
     title: 'Explore',
     links: [
-      { label: 'How it grows', to: '/grows' },
+      { label: 'Growing', to: '/grows' },
       { label: 'The Journey', to: '/journey' },
       { label: 'The Goods', to: '/goods' },
       { label: 'The Team', to: '/team' },

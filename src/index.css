@@ -3285,47 +3285,84 @@ textarea.input { resize: vertical; min-height: 130px; }
    ========================================================================== */
 
 .theme {
+  position: relative;
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 99px;
   background: var(--surface);
-  overflow: hidden;
   flex: none;
+  /* The slot the tomato sits in. One number, set from the selected index,
+     so the thumb and the icon colours cannot disagree about which option
+     is on. */
+  --slot: 34px;
+}
+
+/* The selected marker: the brand's tomato, masked out of a solid red, slid
+   into place. Same --tomato-mask the eyebrow markers use, so it is the same
+   fruit rather than a second drawing of one. */
+.theme__thumb {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--slot);
+  height: var(--slot);
+  margin-top: calc(var(--slot) / -2);
+  background: var(--c-red);
+  /* 94%, not 82%: at the smaller size the sun's rays reached the fruit's
+     edge and the monitor was wider than its waist. The icon has to sit
+     inside the shape, not fight it. */
+  -webkit-mask: var(--tomato-mask) center / 94% 94% no-repeat;
+  mask: var(--tomato-mask) center / 94% 94% no-repeat;
+  transform: translateX(calc(var(--i, 2) * var(--slot)));
+  transition: transform 0.42s var(--ease);
+  pointer-events: none;
+}
+
+/* A browser with no mask support gets a plain red disc rather than a red
+   square, which is a perfectly good marker — just not a tomato. */
+@supports not ((mask-image: url('')) or (-webkit-mask-image: url(''))) {
+  .theme__thumb { border-radius: 50%; transform: translateX(calc(var(--i, 2) * var(--slot))) scale(0.62); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme__thumb { transition: none; }
 }
 
 .theme__opt {
+  position: relative;
   display: grid;
   place-items: center;
   /* 34px square. Under the 44px ideal, but this sits in a 74px bar beside a
      32px logo and a pill button, and a 44px control would be the loudest
      thing on it. Comfortably over the 24px WCAG 2.5.8 floor, and the three
      together make one 102px target cluster. */
-  width: 34px;
-  height: 34px;
+  width: var(--slot);
+  height: var(--slot);
   padding: 0;
   color: var(--ink-3);
-  border-left: 1px solid var(--line);
   background: none;
-  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 
-.theme__opt:first-child { border-left: 0; }
+.theme__opt:hover { color: var(--ink); }
 
-.theme__opt:hover { color: var(--ink); background: var(--paper); }
+/* White on the red tomato. 3.3:1, which is under the 4.5:1 text needs but
+   over the 3:1 WCAG 1.4.11 asks of a graphic — and the real label is in the
+   .sr-only span beside it, which is text and is not on red at all. */
+.theme__opt.is-on { color: var(--white); }
 
-.theme__opt.is-on {
-  color: var(--c-red);
-  background: var(--c-red-soft);
-}
+.theme__opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; border-radius: 50%; }
 
-.theme__opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; }
-
-/* On the phone the control moves into the menu sheet, where there is room
-   for it to be a proper row rather than three icons squeezed next to the
-   burger. */
-.sheet .theme { width: 100%; justify-content: stretch; border-radius: var(--r-md); }
+.sheet .theme { width: 100%; border-radius: var(--r-md); }
 .sheet .theme__opt { flex: 1; width: auto; height: 46px; }
+/* A third of the control, whatever the sheet is wide. */
+.sheet .theme__thumb {
+  width: 33.333%;
+  height: 46px;
+  margin-top: -23px;
+  transform: translateX(calc(var(--i, 2) * 100%));
+}
 
 /* ==========================================================================
    Ambient sound

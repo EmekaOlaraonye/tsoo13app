@@ -85,8 +85,21 @@ const ThemeToggle = () => {
 
   const choose = useCallback((value) => () => setTheme(value), []);
 
+  const index = OPTIONS.findIndex((o) => o.value === theme);
+
   return (
-    <div className="theme" role="radiogroup" aria-label="Colour theme">
+    <div
+      className="theme"
+      role="radiogroup"
+      aria-label="Colour theme"
+      style={{ '--i': index < 0 ? 2 : index }}
+    >
+      {/* The selected state is a tomato that slides, not a rectangle that
+          lights up. Three icons in a pill is a control any site could have;
+          the fruit is the one shape that is only ever this farm's. It uses
+          the same --tomato-mask the section eyebrows do, so it is literally
+          the same tomato, not a second drawing of one. */}
+      <span className="theme__thumb" aria-hidden="true" />
       {OPTIONS.map(({ value, label, Icon }) => (
         <button
           key={value}

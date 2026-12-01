@@ -16,7 +16,12 @@
 export const DESTINATIONS = [
   {
     to: '/grows',
-    nav: 'How it grows',
+    // Was "How it grows", which wrapped to two lines in the menu sheet and
+    // was the only three-word name in a bar of one-word ones. "Growing" is
+    // one of the three words the brand already says out loud — Farming.
+    // Creating. Growing. The page's own heading still reads "How it grows";
+    // this is just the short name the bar and the footer use.
+    nav: 'Growing',
     label: 'See how it grows',
     category: 'The method',
     desc: 'Soilless, fed by the litre — and fifty seconds of it on film.',
