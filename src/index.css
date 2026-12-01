@@ -448,6 +448,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   z-index: 1;
 }
 
+/* Centring only works while the rows come out even. The 46rem cap holds
+   them at 3 + 3 down to about 900px; below that the viewport does the
+   wrapping and the counts go ragged — 1 + 2 + 1 + 1 + 1 on a phone — and
+   five centred rows of five different widths read as a zigzag that nobody
+   chose. Left-aligned, the ragged edge is on the right where a list's
+   ragged edge belongs, and the left edge lines up with the paragraph above
+   it. */
+@media (max-width: 899px) {
+  .hero__badges { justify-content: flex-start; }
+}
+
 .hero__badge { gap: 0.4rem; }
 .hero__badge svg { flex: none; }
 
@@ -1068,8 +1079,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   display: inline-flex;
   align-items: baseline;
   gap: 0.35rem;
-  margin-top: 0.9rem;
-  padding: 0;
+  margin-top: 0.25rem;
+  padding: 0.65rem 0;
   background: none;
   color: var(--c-red);
   font-weight: 700;
@@ -2212,7 +2223,26 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .foot__word:hover { color: rgba(255, 255, 255, 0.05); -webkit-text-stroke-color: var(--c-yellow); }
 
-.foot__link { font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
+/* 22px tall, which is under the 24px floor WCAG 2.5.8 sets — and axe does
+   not test target size, so nothing had flagged it. Padding would push the
+   columns apart and change a footer nobody complained about, so the hit
+   area is grown with a pseudo-element instead: the text does not move, the
+   layout does not move, the target goes 22px to 32px. The columns sit on a
+   0.7rem gap, so 5px of overhang each side still leaves daylight between
+   neighbours — targets that overlap are worse than targets that are small,
+   because then you tap the wrong one. */
+.foot__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  position: relative;
+}
+
+.foot__link::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
 
 /* --------------------------------------------------------------------------
    Forms
@@ -2849,8 +2879,12 @@ textarea.input { resize: vertical; min-height: 130px; }
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 1rem;
-  padding: 0;
+  /* 24px tall before, which is a thumb-sized miss on the one control this
+     page is built around. The padding does the growing and the margin gives
+     back exactly what the padding takes, so the button sits where it always
+     sat and only the part you can hit changes. */
+  margin-top: 0.35rem;
+  padding: 0.65rem 0;
   background: none;
   color: var(--step-deep, var(--c-green));
   font-weight: 700;
