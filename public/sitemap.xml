@@ -36,4 +36,8 @@
     <loc>https://13way-app.vercel.app/contact-us</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://13way-app.vercel.app/sitemap</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

@@ -3570,3 +3570,247 @@ textarea.input { resize: vertical; min-height: 130px; }
 @media (max-width: 480px) {
   .amb__vol input[type='range'] { width: 64px; }
 }
+
+/* ==========================================================================
+   The site map
+   --------------------------------------------------------------------------
+   One panel divided by hairlines, same object as the skills chain and the
+   follow channels. Each row is a page; under it, the sections of that page
+   that have a real address, so a reader can land on the film rather than at
+   the top of a long page and scroll for it.
+   ========================================================================== */
+
+.smap {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  max-width: 54rem;
+}
+
+.smap__row {
+  padding: 1.15rem 1.35rem 1.3rem;
+  border-top: 1px solid var(--line);
+}
+
+.smap > :first-child { border-top: 0; }
+
+.smap__page {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  transition: color 0.25s var(--ease);
+}
+
+.smap__page > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, var(--c-red));
+  flex: none;
+}
+
+.smap__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  text-transform: uppercase;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+
+.smap__page:hover .smap__label { color: var(--dot, var(--c-red)); }
+
+.smap__go { color: var(--dot, var(--c-red)); display: flex; transition: transform 0.3s var(--ease); }
+.smap__page:hover .smap__go { transform: translateX(4px); }
+
+.smap__desc {
+  margin-top: 0.35rem;
+  padding-left: 1.7rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  max-width: 54ch;
+}
+
+.smap__parts {
+  list-style: none;
+  margin-top: 0.75rem;
+  padding-left: 1.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Deliberately quieter than the page link above them: these are a way in,
+   not a competing destination. */
+.smap__part {
+  display: inline-flex;
+  align-items: center;
+  /* 0.55rem of vertical padding puts these at about 34px, clear of the
+     24px WCAG 2.5.8 floor, without turning a row of them into a wall. */
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.smap__part:hover {
+  color: var(--ink);
+  border-color: var(--dot, var(--c-red));
+  background: var(--paper);
+}
+
+/* ==========================================================================
+   Search
+   --------------------------------------------------------------------------
+   A native <dialog>. showModal() gives the focus trap, the Esc key, the
+   inert background and the ::backdrop without any of it being written here.
+   ========================================================================== */
+
+.searchbtn {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-3);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+@media (min-width: 920px) { .searchbtn { display: inline-flex; } }
+
+.searchbtn:hover { color: var(--ink); border-color: var(--line-strong); }
+.searchbtn:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+.searchbtn__hint { letter-spacing: 0.01em; }
+
+/* On a phone it lives in the menu sheet, full width, with the label showing. */
+.sheet .searchbtn {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  height: 46px;
+  border-radius: var(--r-md);
+  font-size: 0.95rem;
+}
+
+.sdlg {
+  width: min(640px, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  /* Near the top rather than dead centre: the list grows downwards, and a
+     centred dialog that grows jumps about as you type. */
+  margin: clamp(2rem, 12vh, 7rem) auto auto;
+}
+
+.sdlg::backdrop { background: rgba(20, 21, 15, 0.52); backdrop-filter: blur(2px); }
+
+.sdlg__inner { padding: 0.9rem; }
+
+.sdlg__field {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.3rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+.sdlg__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.sdlg__input::placeholder { color: var(--ink-3); }
+/* The browser's own clear button, which in Safari is a grey blob on a dark
+   panel. The Close button next to it does the same job legibly. */
+.sdlg__input::-webkit-search-cancel-button { display: none; }
+
+.sdlg__close {
+  flex: none;
+  padding: 0.5rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sdlg__close:hover { color: var(--ink); background: var(--paper); }
+.sdlg__close:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+
+.sdlg__count {
+  padding: 0.8rem 0.3rem 0.2rem;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.sdlg__list {
+  list-style: none;
+  margin-top: 0.3rem;
+  max-height: min(52vh, 420px);
+  overflow-y: auto;
+}
+
+.sdlg__hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--r-sm);
+  transition: background-color 0.18s var(--ease);
+}
+
+.sdlg__hit.is-active { background: var(--paper); }
+.sdlg__hit:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; }
+
+.sdlg__hit-t { display: block; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+
+.sdlg__hit-b {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.sdlg__hit-p {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}

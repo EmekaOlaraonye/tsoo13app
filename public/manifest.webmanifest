@@ -1,0 +1,25 @@
+{
+  "name": "TSOO...13 — Farming. Creating. Growing.",
+  "short_name": "TSOO...13",
+  "description": "A young Botswana company. Home grown, hand picked tomatoes from Mookane Village, grown hydroponically on borehole water.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2B613D",
+  "lang": "en-BW",
+  "categories": ["food", "business", "shopping"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "The Goods", "url": "/goods", "description": "What we grow and how it reaches you" },
+    { "name": "Gallery", "url": "/gallery", "description": "Every photograph and clip" },
+    { "name": "Contact Us", "url": "/contact-us", "description": "Phone, email and WhatsApp" }
+  ]
+}

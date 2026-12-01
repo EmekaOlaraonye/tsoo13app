@@ -19,6 +19,7 @@ const Goods = lazy(() => import('./pages/Goods'));
 const News = lazy(() => import('./pages/News'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const ContactUs = lazy(() => import('./pages/ContactUs'));
+const SiteMap = lazy(() => import('./pages/SiteMap'));
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
           <Route path="news" element={<News />} />
           <Route path="gallery" element={<Gallery />} />
           <Route path="contact-us" element={<ContactUs />} />
+          <Route path="sitemap" element={<SiteMap />} />
           {/* Anything else: a real page that says so and lists the rest,
               rather than the navbar and footer with a hole between them. */}
           <Route path="*" element={<NotFound />} />

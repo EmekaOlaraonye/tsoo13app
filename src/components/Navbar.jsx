@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Arrow } from './ui/Icons';
 import ThemeToggle from './ui/ThemeToggle';
+import SearchDialog from './ui/SearchDialog';
 import logoMark from '../assets/13icon.webp';
 import dotsThirteen from '../assets/13nb-cropped.webp';
 
@@ -116,8 +117,9 @@ const Navbar = () => {
             ))}
           </nav>
 
-          {/* Hidden on a phone, where it moves into the menu sheet — three
-              more icons beside the burger is not a trade worth making. */}
+          {/* Both hidden on a phone, where they move into the menu sheet —
+              more controls beside the burger is not a trade worth making. */}
+          <SearchDialog />
           <div className="nav__theme"><ThemeToggle /></div>
 
           {/* Contact has no entry in the link row, so without this the
@@ -168,15 +170,24 @@ const Navbar = () => {
         ))}
 
         <div
-          className="sheet__item sheet__theme"
+          className="sheet__item"
           style={{ '--i': sheetLinks.length, marginTop: '1.75rem' }}
+          onClick={() => setOpen(false)}
+          role="presentation"
+        >
+          <SearchDialog />
+        </div>
+
+        <div
+          className="sheet__item sheet__theme"
+          style={{ '--i': sheetLinks.length + 1, marginTop: '0.75rem' }}
         >
           <ThemeToggle />
         </div>
 
         <p
           className="eyebrow sheet__item"
-          style={{ '--eyebrow-dot': 'var(--c-yellow)', '--i': sheetLinks.length + 1, marginTop: '1.5rem' }}
+          style={{ '--eyebrow-dot': 'var(--c-yellow)', '--i': sheetLinks.length + 2, marginTop: '1.5rem' }}
         >
           #AskFor13
         </p>

@@ -20,6 +20,7 @@ const columns = [
       { label: 'Gallery', to: '/gallery' },
       { label: 'Follow Us', to: '/follow' },
       { label: 'Contact Us', to: '/contact-us' },
+      { label: 'Site map', to: '/sitemap' },
     ],
   },
 ];

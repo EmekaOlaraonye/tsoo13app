@@ -6,6 +6,13 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Installable: Add to Home Screen gives the farm an icon on a phone
+         and opens without browser chrome. Deliberately no service worker —
+         offline caching on a site that is almost entirely photographs and
+         video buys little and brings a whole class of stale-content bugs
+         with it. This is the part of "works everywhere" that is worth
+         having on its own. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFFFFF" />
     <!-- Read the saved theme before the first paint. Without this, a reader

@@ -32,6 +32,7 @@ const TITLES = {
   '/news': 'The News — TSOO...13',
   '/gallery': 'Gallery — TSOO...13',
   '/contact-us': 'Contact Us — TSOO...13',
+  '/sitemap': 'Site map — TSOO...13',
 };
 
 const Layout = () => {

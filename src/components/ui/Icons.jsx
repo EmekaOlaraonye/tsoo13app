@@ -133,3 +133,10 @@ export const SpeakerOff = ({ size = 16, ...rest }) => (
     <path d="m15.6 9.6 5 4.8M20.6 9.6l-5 4.8" />
   </svg>
 );
+
+export const Search = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <circle cx="10.6" cy="10.6" r="6.6" />
+    <path d="m15.4 15.4 4.3 4.3" />
+  </svg>
+);
