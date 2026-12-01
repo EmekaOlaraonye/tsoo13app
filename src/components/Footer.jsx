@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Mail, Phone, Arrow } from './ui/Icons';
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, FACEBOOK_URL, FACEBOOK_HANDLE, SALES_EMAIL, PHONE_NUMBERS } from '../siteConfig';
-import askFor13Badge from '../assets/askfor13.png';
+import askFor13Badge from '../assets/askfor13.webp';
 
 const columns = [
   {

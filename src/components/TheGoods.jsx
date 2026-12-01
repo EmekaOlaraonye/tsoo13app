@@ -125,6 +125,7 @@ const TheGoods = ({ standalone = false }) => (
             and what survived read as a dark cluttered crate. This one is
             1400x646 and barely crops at all. */}
         <Photo
+          sizes="(max-width: 1240px) 100vw, 1150px"
           src="/farm/rows-wide.jpg"
           alt="Row on row of tomato plants under cover at Mookane"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}

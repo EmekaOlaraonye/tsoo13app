@@ -13,7 +13,8 @@ import Photo from './Photo';
  */
 const Band = ({ image, alt, kicker, line, attribution, quote = false, align = 'center', bleed = false }) => (
   <Reveal variant="fade" className={`band band--${align}${bleed ? ' band--bleed' : ''}`}>
-    <Photo src={image} alt={alt} className="band__img" />
+    {/* Full-bleed, so it wants the big file at every width. */}
+    <Photo src={image} alt={alt} className="band__img" sizes="100vw" />
     <span className="band__scrim" aria-hidden="true" />
     <div className="band__inner">
       {kicker && (

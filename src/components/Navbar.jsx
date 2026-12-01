@@ -3,8 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Arrow } from './ui/Icons';
 import ThemeToggle from './ui/ThemeToggle';
-import logoMark from '../assets/13icon.png';
-import dotsThirteen from '../assets/13nb-cropped.png';
+import logoMark from '../assets/13icon.webp';
+import dotsThirteen from '../assets/13nb-cropped.webp';
 
 const links = [
   { label: 'Growing', to: '/grows', dot: 'var(--c-green-lt)' },

@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { ChevronDown, Check } from './ui/Icons';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
-import logo from '../assets/13logotx-cropped.png';
+import logo from '../assets/13logotx-cropped.webp';
 import Photo from './ui/Photo';
 
 const taglines = [
@@ -149,7 +149,8 @@ const Hero = () => {
                 alt="Bags of ripe TSOO...13 tomatoes loaded on the back of the bakkie, the 13 printed on each one"
                 className="hero__img"
                 eager
-              />
+                sizes="(max-width: 900px) 94vw, 46vw"
+                />
               <span className="hero__frame-tint" />
               <span className="hero__frame-scrim" />
 

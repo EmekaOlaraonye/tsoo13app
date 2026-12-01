@@ -1267,19 +1267,170 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .flow__track:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; border-radius: var(--r-md); }
 
-.flow__item {
-  scroll-snap-align: start;
-  /* Deliberately narrower than the viewport at every size, so the next card
-     is always part-visible. That sliver is the whole affordance: it is what
-     says the line continues. */
-  flex: 0 0 clamp(230px, 74vw, 288px);
+.team__shot {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--scrim);
 }
+
+.team__shot img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* One photograph that sits on its own under the lead rather than in either
+   tile grid. It is a 4:3 frame and shows a group, so cropping it to the
+   upright 4:5 of a tile would cut half the people out of it. Capped in width
+   so it reads as a single picture under the text, not a banner. */
+.team__shot--wide {
+  max-width: 44rem;
+  width: 100%;
+}
+
+@media (min-width: 900px) { .team__shot--wide { max-width: none; } }
+
+.team__shot--wide img { aspect-ratio: 4 / 3; }
+
+.team__shot-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.2rem 1rem 0.95rem;
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+
+/* The name leads, the work follows, so a reader can tell at a glance which
+   photographs have been confirmed and which are still described by what is
+   happening in them. */
+.team__shot-who {
+  display: block;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.12rem;
+}
+
+.team__cred {
+  position: relative;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--cred, var(--c-lime));
+  height: 100%;
+}
+
+.team__cred-star { position: absolute; top: 1.2rem; right: 1.3rem; color: var(--cred, var(--c-lime)); display: flex; }
+
+/* ---- The storm clip, inside its timeline panel ----------------------- */
+.tl__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+/* The clip offered as a line of text under the beat. Underlined and in the
+   brand red so it reads as something you press, which a bare word does not. */
+.tl__cliplink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding: 0.65rem 0;
+  background: none;
+  color: var(--c-red);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.25s var(--ease);
+}
+
+.tl__cliplink > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+.tl__cliplink:hover { color: var(--c-red-text); }
+.tl__cliplink em { font-style: normal; font-weight: 400; font-size: 0.82rem; color: var(--ink-3); }
+.tl__cliplink:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 3px; border-radius: 4px; }
+
+
+/* ---- Contact form states -------------------------------------------- */
+.form__error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--c-red-soft);
+  border: 1px solid var(--c-red);
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.form__error a { color: var(--c-red); font-weight: 700; text-decoration: underline; }
+
+/* Shown in place of the submit button when no form key is configured, so
+   the page never offers a send that goes nowhere. */
+.form__offline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  background: var(--c-yellow-soft);
+  border: 1px dashed var(--c-yellow-text);
+}
+
+.form__offline-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.btn:disabled { opacity: 0.65; cursor: progress; }
+
+/* A 2025 clip sitting in the mosaic. Same frame as a photograph tile, so
+   the grid keeps its rhythm; the play badge is what tells them apart. */
+.mosaic__btn--clip { position: relative; display: block; width: 100%; height: 100%; }
+.mosaic__btn--clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--scrim);
+}
+
+.mosaic__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--c-red);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s var(--ease), background-color 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.mosaic__btn--clip:hover .mosaic__play { transform: translate(-50%, -50%) scale(1.1); }
+
+.grid { display: grid; gap: 1.25rem; }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+/* --------------------------------------------------------------------------
+   Process flow, and the people blocks that go with it
+   -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   .flow__track { scroll-behavior: auto; }
 }
 
 .flow__item {
+  scroll-snap-align: start;
+  /* Deliberately narrower than the viewport at every size, so the next card
+     is always part-visible. That sliver is the whole affordance: it is what
+     says the line continues. */
+  flex: 0 0 clamp(230px, 74vw, 288px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
