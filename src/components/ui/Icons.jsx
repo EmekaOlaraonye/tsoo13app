@@ -119,3 +119,17 @@ export const Monitor = ({ size = 16, ...rest }) => (
     <path d="M8.5 20.2h7M12 16.4v3.8" />
   </svg>
 );
+
+export const SpeakerOn = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M11 4.8 6.6 8.4H3.4v7.2h3.2L11 19.2V4.8Z" />
+    <path d="M15.4 9.2a4 4 0 0 1 0 5.6M18.3 6.3a8 8 0 0 1 0 11.4" />
+  </svg>
+);
+
+export const SpeakerOff = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M11 4.8 6.6 8.4H3.4v7.2h3.2L11 19.2V4.8Z" />
+    <path d="m15.6 9.6 5 4.8M20.6 9.6l-5 4.8" />
+  </svg>
+);

@@ -3326,3 +3326,59 @@ textarea.input { resize: vertical; min-height: 130px; }
    burger. */
 .sheet .theme { width: 100%; justify-content: stretch; border-radius: var(--r-md); }
 .sheet .theme__opt { flex: 1; width: auto; height: 46px; }
+
+/* ==========================================================================
+   Ambient sound
+   --------------------------------------------------------------------------
+   Bottom LEFT, because bottom right is the back-to-top button and two
+   floating circles in one corner is a corner nobody can use. Quiet until
+   it is on: a hairline pill like the theme control, which grows a slider
+   when there is something to set the volume of.
+   ========================================================================== */
+
+.amb {
+  position: fixed;
+  left: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.amb__btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.amb__btn:hover { background: var(--paper); color: var(--ink); }
+.amb.is-on .amb__btn { background: var(--c-green); color: var(--white); }
+.amb.is-on .amb__btn:hover { background: var(--c-green-lt); }
+.amb__btn:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+
+.amb__vol { display: flex; align-items: center; padding-right: 0.5rem; }
+
+.amb__vol input[type='range'] {
+  width: 84px;
+  accent-color: var(--c-green);
+  cursor: inherit;
+}
+
+.amb__vol input[type='range']:focus-visible { outline: 2px solid var(--c-red); outline-offset: 3px; }
+
+/* On a phone the back-to-top button and this sit on opposite sides at the
+   same height, which is fine — but the slider would run under the page
+   content, so it stays narrow. */
+@media (max-width: 480px) {
+  .amb__vol input[type='range'] { width: 64px; }
+}

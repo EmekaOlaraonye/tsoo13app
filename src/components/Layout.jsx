@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import RipenRail from './ui/RipenRail';
 import ToTop from './ui/ToTop';
+import Ambience from './ui/Ambience';
 
 /**
  * Holds the page's height while a route chunk is in flight, so the footer
@@ -94,6 +95,8 @@ const Layout = () => {
       </motion.main>
       <Footer />
       <ToTop />
+      {/* Renders nothing until siteConfig.AMBIENCE.src points at a file. */}
+      <Ambience />
     </>
   );
 };

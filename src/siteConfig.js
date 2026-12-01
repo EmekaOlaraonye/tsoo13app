@@ -151,3 +151,29 @@ export const MONTAGE = {
   blurb:
     'Planting, picking, packing, the open days, the storm and the start of the rebuild — the year as it ran, cut together by us.',
 };
+
+/**
+ * Ambient sound.
+ *
+ * `src` is deliberately null until there is a file to point it at. The
+ * control does not render at all while it is null, and it also removes
+ * itself if the file 404s, so shipping this before the audio exists cannot
+ * break the page or leave a dead button on it.
+ *
+ * To turn it on: drop the track in public/ambience/ and set `src` to its
+ * path, e.g. '/ambience/mookane.mp3'. Nothing else needs changing.
+ *
+ * It will never autoplay. Browsers block audio that starts on its own, so
+ * it could not even if it wanted to — and WCAG 1.4.2 requires a way to stop
+ * anything over three seconds anyway. Off until somebody presses it.
+ *
+ * Use something you hold the rights to. A farm's own recording of the
+ * morning out at Mookane would be worth more than any library track.
+ */
+export const AMBIENCE = {
+  src: null,
+  // Shown beside the control, so a reader knows what they are turning on.
+  label: 'Ambient sound',
+  // Opening volume the first time, 0 to 1. Quiet on purpose.
+  defaultVolume: 0.35,
+};
