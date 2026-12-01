@@ -155,23 +155,30 @@ export const MONTAGE = {
 /**
  * Ambient sound.
  *
- * `src` is deliberately null until there is a file to point it at. The
- * control does not render at all while it is null, and it also removes
- * itself if the file 404s, so shipping this before the audio exists cannot
- * break the page or leave a dead button on it.
+ * A synthesised pad, written by scripts/gen-ambience.py. It is a made
+ * thing, not a recording: it does not pretend to be the sound of Mookane
+ * and is not labelled as if it were. If the farm ever records a morning out
+ * there, that is worth more than this and should replace it — drop the
+ * files in public/ambience/ and point these two entries at them.
  *
- * To turn it on: drop the track in public/ambience/ and set `src` to its
- * path, e.g. '/ambience/mookane.mp3'. Nothing else needs changing.
+ * Two encodings, in this order on purpose. The pad is built so its waveform
+ * joins its own start exactly, and MP3 undoes that: it carries about 25ms
+ * of encoder delay that browsers do not strip when looping, so an MP3 loop
+ * ticks once a pass. Opus signals its pre-skip and decoders honour it, so
+ * Opus actually loops silently. MP3 is only there for anything too old to
+ * take Opus.
  *
  * It will never autoplay. Browsers block audio that starts on its own, so
- * it could not even if it wanted to — and WCAG 1.4.2 requires a way to stop
+ * it could not even if it wanted to, and WCAG 1.4.2 requires a way to stop
  * anything over three seconds anyway. Off until somebody presses it.
  *
- * Use something you hold the rights to. A farm's own recording of the
- * morning out at Mookane would be worth more than any library track.
+ * Set `sources` to an empty array to take the control off the site.
  */
 export const AMBIENCE = {
-  src: null,
+  sources: [
+    { src: '/ambience/tsoo13-ambience.ogg', type: 'audio/ogg; codecs=opus' },
+    { src: '/ambience/tsoo13-ambience.mp3', type: 'audio/mpeg' },
+  ],
   // Shown beside the control, so a reader knows what they are turning on.
   label: 'Ambient sound',
   // Opening volume the first time, 0 to 1. Quiet on purpose.

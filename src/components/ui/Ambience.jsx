@@ -36,7 +36,10 @@ const read = (key, fallback) => {
 
 const Ambience = () => {
   const audioRef = useRef(null);
-  const [broken, setBroken] = useState(false);
+  // Counted rather than a boolean: one source failing just means the next
+  // one gets tried.
+  const [failed, setFailed] = useState(0);
+  const broken = failed >= (AMBIENCE.sources || []).length && failed > 0;
   const [on, setOn] = useState(() => read(ON_KEY, '0') === '1');
   const [volume, setVolume] = useState(() => {
     const v = Number(read(VOL_KEY, String(AMBIENCE.defaultVolume)));
@@ -80,17 +83,26 @@ const Ambience = () => {
   const toggle = useCallback(() => setOn((v) => !v), []);
   const onVolume = useCallback((e) => setVolume(Number(e.target.value) / 100), []);
 
-  if (!AMBIENCE.src || broken) return null;
+  const sources = AMBIENCE.sources || [];
+  if (sources.length === 0 || broken) return null;
 
   return (
     <div className={`amb${on ? ' is-on' : ''}`}>
-      <audio
-        ref={audioRef}
-        src={AMBIENCE.src}
-        loop
-        preload="none"
-        onError={() => setBroken(true)}
-      />
+      {/* One <source> per encoding, best first. An error on a single source
+          is not a failure — the browser simply moves to the next one — so
+          the control only takes itself off the page once every one of them
+          has failed, which is the case where there is genuinely nothing to
+          play. */}
+      <audio ref={audioRef} loop preload="none">
+        {sources.map((s) => (
+          <source
+            key={s.src}
+            src={s.src}
+            type={s.type}
+            onError={() => setFailed((n) => n + 1)}
+          />
+        ))}
+      </audio>
       <button
         type="button"
         className="amb__btn"
