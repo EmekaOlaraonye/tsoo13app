@@ -39,7 +39,7 @@ const pillars = [
 const stats = [
   { num: '13', label: 'The name people ask for', color: 'var(--c-red)' },
   { num: '1', label: 'Farm where it all began', color: 'var(--c-green-lt)' },
-  { num: '100%', label: 'Botswana grown', color: 'var(--c-lime-ink)' },
+  { num: '100%', label: 'Botswana grown', color: 'var(--c-lime-text)' },
 ];
 
 const PillarCard = ({ item, index }) => (
@@ -79,7 +79,7 @@ const WhoWeAre = () => (
           <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-green-lt)', marginBottom: '1.1rem' }}>
             Who we are
           </p>
-          <h2 className="display display--lg who__title" style={{ color: 'var(--c-green)' }}>
+          <h2 className="display display--lg who__title" style={{ color: 'var(--c-green-text)' }}>
             Not a farm.<br />
             A young company<br />
             that <span className="mark" style={{ '--mark': 'var(--c-lime)', color: 'var(--ink)' }}>started</span><br />

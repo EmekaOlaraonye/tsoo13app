@@ -97,3 +97,25 @@ export const Check = ({ size = 20, ...rest }) => (
     <path d="m8 12.3 2.7 2.7L16 9.6" />
   </svg>
 );
+
+/* The three theme states. Drawn to the same 24-box and stroke weight as the
+   rest of this file so they sit on the nav bar as siblings, not imports. */
+export const Sun = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.6v2.1M12 19.3v2.1M4.25 4.25l1.5 1.5M18.25 18.25l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.25 19.75l1.5-1.5M18.25 5.75l1.5-1.5" />
+  </svg>
+);
+
+export const Moon = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />
+  </svg>
+);
+
+export const Monitor = ({ size = 16, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <rect x="2.6" y="3.8" width="18.8" height="12.6" rx="2.2" />
+    <path d="M8.5 20.2h7M12 16.4v3.8" />
+  </svg>
+);

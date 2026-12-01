@@ -37,7 +37,7 @@ const OpenDay = () => (
       <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-lime)', marginBottom: '1rem' }}>
         A Day the 13 Way
       </p>
-      <h3 className="display display--md" style={{ color: 'var(--c-green)', marginBottom: '0.5rem' }}>
+      <h3 className="display display--md" style={{ color: 'var(--c-green-text)', marginBottom: '0.5rem' }}>
         We open the gate.
       </h3>
       <p className="lede" style={{ maxWidth: '52ch' }}>

@@ -27,8 +27,8 @@ const taglines = [
 const tickTones = [
   'var(--c-red)',
   'var(--c-green-lt)',
-  'var(--c-yellow-ink)',
-  'var(--c-lime-ink)',
+  'var(--c-yellow-text)',
+  'var(--c-lime-text)',
   'var(--c-red-deep)',
   'var(--c-green)',
 ];
@@ -43,7 +43,7 @@ const ease = [0.16, 1, 0.3, 1];
 const ellipsisTomatoes = [
   { size: 40, color: 'var(--c-red)', rotate: -12, opacity: 0.9, drift: -10, duration: 5.2 },
   { size: 28, color: 'var(--c-yellow)', rotate: 9, opacity: 0.85, drift: -7, duration: 4.4 },
-  { size: 20, color: 'var(--c-lime-ink)', rotate: -6, opacity: 0.7, drift: -5, duration: 6, outline: true },
+  { size: 20, color: 'var(--c-lime-text)', rotate: -6, opacity: 0.7, drift: -5, duration: 6, outline: true },
 ];
 
 const TomatoEllipsis = () => {

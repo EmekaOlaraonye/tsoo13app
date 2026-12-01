@@ -43,12 +43,12 @@ import { Tomato } from './ui/Tomato';
  * and the cards were quietly listing different things on the same screen.
  */
 const skills = [
-  { n: '01', skill: 'Cultivation', body: 'Careful, patient growing. The part that cannot be rushed, bought in or faked.', ink: 'var(--c-lime-ink)', tint: 'rgba(141, 173, 30, 0.07)' },
+  { n: '01', skill: 'Cultivation', body: 'Careful, patient growing. The part that cannot be rushed, bought in or faked.', ink: 'var(--c-lime-text)', tint: 'rgba(141, 173, 30, 0.07)' },
   { n: '02', skill: 'Harvest', body: 'A sharp eye on the truss — picked at the moment it is ready, by hand, every time.', ink: 'var(--c-green-lt)', tint: 'rgba(77, 136, 61, 0.07)' },
-  { n: '03', skill: 'Packing', body: 'Meticulous. Graded and bagged at Mookane to the same standard, crate after crate.', ink: 'var(--c-yellow-ink)', tint: 'rgba(214, 158, 31, 0.08)' },
+  { n: '03', skill: 'Packing', body: 'Meticulous. Graded and bagged at Mookane to the same standard, crate after crate.', ink: 'var(--c-yellow-text)', tint: 'rgba(214, 158, 31, 0.08)' },
   { n: '04', skill: 'Logistics', body: 'Loaded and driven in ourselves, so what leaves the farm arrives fresh and on time.', ink: 'var(--c-red)', tint: 'rgba(214, 72, 31, 0.07)' },
   { n: '05', skill: 'Brand', body: 'The number on the bag, and telling our story honestly enough that people learn to ask for it.', ink: 'var(--c-green)', tint: 'rgba(31, 92, 48, 0.07)' },
-  { n: '06', skill: 'Relationships', body: 'The conversations that turn a customer into a regular, and keep them one.', ink: 'var(--c-red-deep)', tint: 'rgba(168, 51, 20, 0.07)' },
+  { n: '06', skill: 'Relationships', body: 'The conversations that turn a customer into a regular, and keep them one.', ink: 'var(--c-red-text)', tint: 'rgba(168, 51, 20, 0.07)' },
 ];
 
 /**
@@ -136,14 +136,14 @@ const TheTeam = () => (
     {/* ---------- Who they are ---------- */}
     <section className="section section--top" id="team">
       <Blob color="soft-lime" size={400} top={-150} right="-12%" />
-      <Tomato color="var(--c-green)" size={110} bottom="6%" right="5%" opacity={0.12} rotate={12} outline />
+      <Tomato color="var(--c-green-text)" size={110} bottom="6%" right="5%" opacity={0.12} rotate={12} outline />
 
       <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
         <SectionHead
           as="h1"
           eyebrow="From our family to yours"
           dot="var(--c-lime)"
-          color="var(--c-yellow-ink)"
+          color="var(--c-yellow-text)"
           variant="left"
           title={<>The <span className="t-red">team</span>.</>}
           lede="Different hands. Different skills. One team. Many moving parts, one shared standard."
@@ -168,7 +168,7 @@ const TheTeam = () => (
               <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-green)', marginBottom: '0.85rem' }}>
                 Who leads it
               </p>
-              <h2 className="display display--md" style={{ color: 'var(--c-green)', marginBottom: '0.9rem' }}>
+              <h2 className="display display--md" style={{ color: 'var(--c-green-text)', marginBottom: '0.9rem' }}>
                 A great tomato is never<br />the work of one person.
               </h2>
               <p className="lede">
@@ -251,7 +251,7 @@ const TheTeam = () => (
           {/* Green, like every other section head on the site. The page's own
               colour is the amber on the h1 above; three different heading
               colours down one page is the scatter this pass is undoing. */}
-          <h2 className="display display--md" style={{ color: 'var(--c-green)', marginBottom: '1.1rem' }}>
+          <h2 className="display display--md" style={{ color: 'var(--c-green-text)', marginBottom: '1.1rem' }}>
             More than green fingers.
           </h2>
           <p className="body" style={{ maxWidth: '62ch' }}>

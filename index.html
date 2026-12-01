@@ -8,6 +8,21 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFFFFF" />
+    <!-- Read the saved theme before the first paint. Without this, a reader
+         who chose dark gets a white page for one frame on every navigation,
+         which is worse than not offering the choice. Deliberately blocking
+         and deliberately tiny; it sets one attribute and nothing else. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('tsoo13-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m && dark) m.setAttribute('content', '#14150F');
+        } catch (e) {}
+      })();
+    </script>
     <title>TSOO...13 — Farming. Creating. Growing.</title>
     <meta name="description" content="TSOO...13 is a young Botswana company that started in the soil at Mookane Village. Home grown, hand picked tomatoes, grown hydroponically on borehole water. Ask for 13 by name." />
     <link rel="canonical" href="https://13way-app.vercel.app/" />

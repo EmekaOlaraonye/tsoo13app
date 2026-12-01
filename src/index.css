@@ -23,6 +23,35 @@
   --c-green-lt: #4E9A63;
   --c-green-soft: #E6F1E9;
 
+  /* ---- Theme ----------------------------------------------------------
+     Light is the default and stays exactly what it always was. The dark
+     block below only remaps; it invents no colour that was not already in
+     the brand.
+
+     --white and --ink are literal and never flip. Half their uses are white
+     text burned over a photograph and dark scrims laid under one, and those
+     are the same picture in either theme. The jobs that DO flip were split
+     out into --bg, --surface and --scrim so the two can part company. */
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  /* Dark grounds that belong to a photograph, not to the page: the video
+     section, the gallery frames, the lightbox. Pinned, never themed. */
+  --scrim: #14150F;
+  /* Green is readable on white and invisible on near-black, and it is a
+     ground as often as it is a word, so the word gets its own token. */
+  --c-green-text: var(--c-green);
+  /* Same split again: --c-red-deep is a ground that carries white text, so
+     it must stay dark in both themes. These are the places it was being
+     used as a word instead. */
+  --c-red-text: var(--c-red-deep);
+  --c-yellow-text: var(--c-yellow-ink);
+  --c-lime-text: var(--c-lime-ink);
+  /* The sticky bar's frosted panel. Hard-coded white before, which is the
+     one surface a reader sees on every page of the site, so it was also the
+     most visible thing to miss. */
+  --nav-bg: rgba(255, 255, 255, 0.86);
+
   /* Neutrals */
   --white: #FFFFFF;
   --paper: #FBFAF6;
@@ -64,6 +93,148 @@
   --shadow-lg: 0 30px 62px -34px rgba(20, 21, 15, 0.32);
 }
 
+/* ==========================================================================
+   Dark
+   --------------------------------------------------------------------------
+   Two selectors, one set of values. [data-theme='dark'] is the explicit
+   choice; the media query is the system setting, and it is held back by
+   :not([data-theme='light']) so that choosing light explicitly beats a dark
+   operating system. That is the whole of what "System" means here.
+
+   The ground is #14150F, which is not a new colour — it is --ink, the
+   brand's own near-black, which has an olive cast that keeps the page
+   warm rather than blue. Surfaces step up from it rather than down from
+   white, so cards read as lit rather than as holes.
+
+   The brand reds, yellows and limes are untouched: every one of them
+   already clears 4.5:1 on this ground, which is the advantage of a palette
+   sampled off a logo rather than off a screen. Only the three "ink"
+   variants move, and each one moves to the brighter member of its own pair
+   that the palette already had.
+
+   Photographs do not have a dark mode. They stay as bright as they are, and
+   on this ground they read as lit objects on a dark wall — which, for a
+   site that is mostly photographs of a farm, is a fair result.
+   ========================================================================== */
+
+/* ==========================================================================
+   Dark
+   --------------------------------------------------------------------------
+   The same values twice, which pure CSS gives no way around: once for the
+   explicit choice, once for the system setting. The system one is held back
+   by :not([data-theme='light']) so that choosing Light beats a dark
+   operating system — that is the whole of what the three-way control means.
+
+   Nothing here is a new colour. The ground is the brand's own near-black
+   and every brand value is either untouched or swapped for the other
+   member of a pair the palette already had.
+
+   The rule the whole block turns on: a --c-*-ink token is a GROUND that
+   carries white text, and it never themes. A --c-*-text token is a WORD,
+   and it does. Mixing those two is what put white text on bright yellow
+   the first time this was built.
+
+   Photographs have no dark mode. They stay as bright as they are and read
+   as lit objects on a dark wall, which for a site that is mostly
+   photographs of a farm is a fair result.
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Neutrals: the ground is --ink, the brand's own near-black. Its olive
+     cast is what keeps the page warm rather than blue, and surfaces step
+     UP from it so a card reads as lit rather than as a hole. */
+  --bg: #14150F;
+  --surface: #1F221A;
+  --paper: #191C15;
+  --ink: #F2F1EA;
+  --ink-2: #C4C6B9;
+  --ink-3: #A2A497;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --nav-bg: rgba(20, 21, 15, 0.86);
+
+  /* Words, not grounds. Every --c-*-ink token stays exactly where it is,
+     because each one is a GROUND that carries white text — brighten it and
+     the white falls off it. These are the text twins. */
+  --c-green-text: var(--c-green-lt);
+  --c-red-text: var(--c-red);
+  --c-yellow-text: var(--c-yellow);
+  --c-lime-text: var(--c-lime);
+
+  /* The platforms' own lighter brand values. The -ink ones are darkened to
+     carry on white and do the opposite of what is needed here. */
+  --brand-instagram-ink: #F77BB0;
+  --brand-facebook-ink: #7FAEF5;
+  --brand-whatsapp-ink: #4ADE9B;
+
+  /* The soft tints were opaque pastels for chips on a white page. On this
+     ground they become low washes of their own colour instead.
+
+     The alphas are low on purpose. These same tokens paint the decorative
+     blobs, and at 0.16 a lime blob lifted the page behind the transparent
+     nav to #2f3114, which dropped the green "Home" label on it to 3.9:1.
+     A wash that changes what text on top of it is allowed to be is too
+     strong a wash. They also simply read better this quiet on a dark page. */
+  --c-red-soft: rgba(228, 105, 31, 0.10);
+  --c-yellow-soft: rgba(253, 183, 27, 0.09);
+  --c-lime-soft: rgba(190, 195, 49, 0.08);
+  --c-green-soft: rgba(78, 154, 99, 0.10);
+
+  /* Shadows do not read on a dark page as a soft grey; they have to be
+     properly black to register at all. */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px -22px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 62px -34px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    /* Neutrals: the ground is --ink, the brand's own near-black. Its olive
+       cast is what keeps the page warm rather than blue, and surfaces step
+       UP from it so a card reads as lit rather than as a hole. */
+    --bg: #14150F;
+    --surface: #1F221A;
+    --paper: #191C15;
+    --ink: #F2F1EA;
+    --ink-2: #C4C6B9;
+    --ink-3: #A2A497;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --nav-bg: rgba(20, 21, 15, 0.86);
+
+    /* Words, not grounds. Every --c-*-ink token stays exactly where it is,
+       because each one is a GROUND that carries white text — brighten it and
+       the white falls off it. These are the text twins. */
+    --c-green-text: var(--c-green-lt);
+    --c-red-text: var(--c-red);
+    --c-yellow-text: var(--c-yellow);
+    --c-lime-text: var(--c-lime);
+
+    /* The platforms' own lighter brand values. The -ink ones are darkened to
+       carry on white and do the opposite of what is needed here. */
+    --brand-instagram-ink: #F77BB0;
+    --brand-facebook-ink: #7FAEF5;
+    --brand-whatsapp-ink: #4ADE9B;
+
+    /* The soft tints were opaque pastels for chips on a white page. On this
+       ground they become low washes of their own colour instead. */
+    --c-red-soft: rgba(228, 105, 31, 0.10);
+    --c-yellow-soft: rgba(253, 183, 27, 0.09);
+    --c-lime-soft: rgba(190, 195, 49, 0.08);
+    --c-green-soft: rgba(78, 154, 99, 0.10);
+
+    /* Shadows do not read on a dark page as a soft grey; they have to be
+       properly black to register at all. */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 34px -22px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 30px 62px -34px rgba(0, 0, 0, 0.8);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 /* position: relative (no visible effect on the root) satisfies framer-motion's
@@ -82,7 +253,7 @@ body {
   /* Checkboxes, radios and the focus tick on the contact form, in the brand
      red rather than the operating system's blue. */
   accent-color: var(--c-red);
-  background: var(--white);
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.55;
   overflow-x: hidden;
@@ -283,9 +454,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .t-red { color: var(--c-red); }
 .t-green { color: var(--c-green-lt); }
-.t-deep-green { color: var(--c-green); }
-.t-lime { color: var(--c-lime-ink); }
-.t-yellow { color: var(--c-yellow-ink); }
+.t-deep-green { color: var(--c-green-text); }
+.t-lime { color: var(--c-lime-text); }
+.t-yellow { color: var(--c-yellow-text); }
 
 /* Highlighter swipe behind a word */
 .mark {
@@ -361,7 +532,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .btn--red { background: var(--c-red-deep); color: var(--white); box-shadow: 0 12px 26px -14px var(--c-red); }
 .btn--red:hover { background: #9C430B; box-shadow: 0 18px 34px -14px var(--c-red); }
 
-.btn--ink { background: var(--ink); color: var(--white); }
+.btn--ink { background: var(--ink); color: var(--bg); }
 .btn--ink:hover { background: var(--c-green); }
 
 .btn--green { background: var(--c-green-lt); color: var(--white); }
@@ -371,7 +542,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .btn--yellow:hover { background: var(--c-lime); }
 
 .btn--ghost { border: 1.5px solid var(--line-strong); color: var(--ink); }
-.btn--ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.btn--ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 
 .btn--light { background: rgba(255, 255, 255, 0.16); color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.4); }
 .btn--light:hover { background: var(--white); color: var(--ink); }
@@ -384,10 +555,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    same logo appeared two different ways on one site. */
 :root {
   --brand-instagram: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 22%, #D62976 45%, #962FBF 68%, #4F5BD5 100%);
+  /* The "-ink" variants are the platform colours darkened until they carry
+     as text on white. On a dark ground they need the opposite, so each one
+     has a lifted twin below. These are the platforms' own lighter brand
+     values, not inventions. */
   --brand-instagram-ink: #D62976;
   /* A shade under Facebook's #1877F2: white-on-brand was 4.23:1 and the
      "Follow" label on white was the same. Indistinguishable by eye. */
   --brand-facebook: #1769DB;
+  /* Instagram and WhatsApp already had a separate ink for text; Facebook
+     did not, so its one token was both the button fill and the word. */
+  --brand-facebook-ink: #1769DB;
   --brand-whatsapp: #25D366;
   --brand-whatsapp-ink: #0F7A6D;
 }
@@ -416,7 +594,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   letter-spacing: 0.14em;
   text-transform: uppercase;
   background: var(--chip-bg, var(--c-lime-soft));
-  color: var(--chip-fg, var(--c-lime-ink));
+  color: var(--chip-fg, var(--c-lime-text));
 }
 
 .chip--float {
@@ -470,7 +648,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   overflow: hidden;
@@ -607,7 +785,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   padding: 1rem 1.2rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--white);
+  background: var(--surface);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
@@ -683,7 +861,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--white);
+  background: var(--surface);
 }
 
 /* height:auto is needed: Photo puts the intrinsic height on the element as
@@ -745,7 +923,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   grid-template-columns: 1fr;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--white);
+  background: var(--surface);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -843,7 +1021,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .follow__chan--facebook {
   --chan-fill: var(--brand-facebook);
-  --chan-ink: var(--brand-facebook);
+  --chan-ink: var(--brand-facebook-ink);
   --chan-tint: rgba(24, 119, 242, 0.055);
 }
 
@@ -906,7 +1084,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   grid-template-columns: 1fr;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--white);
+  background: var(--surface);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -1018,7 +1196,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--ink);
+  background: var(--scrim);
 }
 
 .team__shot img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -1062,7 +1240,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: relative;
   padding: 1.4rem 1.5rem;
   border-radius: var(--r-lg);
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 4px solid var(--cred, var(--c-lime));
   height: 100%;
@@ -1094,7 +1272,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   text-decoration-thickness: 2px;
 }
 
-.tl__cliplink:hover { color: var(--c-red-deep); }
+.tl__cliplink:hover { color: var(--c-red-text); }
 .tl__cliplink em { font-style: normal; font-weight: 400; font-size: 0.82rem; color: var(--ink-3); }
 .tl__cliplink:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 3px; border-radius: 4px; }
 
@@ -1122,7 +1300,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   padding: 1rem 1.1rem;
   border-radius: var(--r-md);
   background: var(--c-yellow-soft);
-  border: 1px dashed var(--c-yellow-ink);
+  border: 1px dashed var(--c-yellow-text);
 }
 
 .form__offline-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -1137,7 +1315,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: var(--ink);
+  background: var(--scrim);
 }
 
 .mosaic__play {
@@ -1169,7 +1347,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    -------------------------------------------------------------------------- */
 
 .flow__item {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
@@ -1209,7 +1387,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .flow__item .body-sm { padding: 0 1.1rem 1.15rem; }
 
 .family__card {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 1.5rem 1.4rem;
@@ -1384,7 +1562,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 }
 
 .nav--solid {
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom-color: var(--line);
 }
@@ -1410,7 +1588,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   text-transform: uppercase;
   display: inline-flex;
   align-items: baseline;
-  color: var(--c-green);
+  color: var(--c-green-text);
   transition: color 0.3s, font-size 0.4s var(--ease);
 }
 
@@ -1483,7 +1661,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-green);
+  color: var(--c-green-text);
   white-space: nowrap;
   transition: color 0.3s var(--ease);
 }
@@ -1536,6 +1714,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav__link.is-active { color: var(--ink); }
 .nav__link.is-active::after { transform: scaleX(1); background: var(--c-lime); }
 
+/* The theme control follows the link row: on the bar at 920px and up, in
+   the menu sheet below that. */
+.nav__theme { display: none; }
+@media (min-width: 920px) { .nav__theme { display: inline-flex; } }
+
 .nav__cta { display: none; }
 @media (min-width: 920px) { .nav__cta { display: inline-flex; padding: 0.6rem 1.3rem; font-size: 0.85rem; } }
 
@@ -1551,7 +1734,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.25s var(--ease);
@@ -1563,6 +1746,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 /* Open state flips to the brand red so the control reads as "on" */
 .nav__burger.is-open { background: var(--c-red); border-color: var(--c-red); }
 .nav__burger.is-open span { background: var(--white); }
+/* The open burger is a red pill in both themes, so white bars stay
+   correct on it — this is literal white, not a surface. */
 
 @media (min-width: 920px) { .nav__burger { display: none; } }
 
@@ -1595,7 +1780,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: fixed;
   inset: 0;
   z-index: 210;
-  background: var(--white);
+  background: var(--surface);
   padding: calc(var(--nav-h) + 2rem) 1.5rem 2rem;
   display: flex;
   flex-direction: column;
@@ -1670,7 +1855,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: relative;
   padding-top: calc(var(--nav-h) + 1.25rem);
   overflow: hidden;
-  background: var(--white);
+  background: var(--bg);
 }
 
 .hero__grid {
@@ -1847,7 +2032,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   .tl__node { position: static; justify-self: center; grid-column: 2; grid-row: 1; width: 54px; height: 54px; font-size: 1.15rem; }
 }
 
-.tl__step:hover .tl__node { transform: scale(1.12); box-shadow: 0 0 0 8px var(--white), 0 0 0 9px var(--step, var(--c-red)); }
+.tl__step:hover .tl__node { transform: scale(1.12); box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px var(--step, var(--c-red)); }
 
 .tl__panel { position: relative; z-index: 1; }
 
@@ -1979,7 +2164,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   border-radius: var(--r-xl);
   overflow: hidden;
   aspect-ratio: 16 / 11;
-  background: var(--ink);
+  background: var(--scrim);
   box-shadow: var(--shadow-lg);
   width: 100%;
   display: block;
@@ -2105,7 +2290,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   text-align: center;
   padding: 2rem;
   color: var(--white);
-  background: radial-gradient(circle at 50% 42%, rgba(216, 72, 31, 0.38), transparent 62%), var(--ink);
+  background: radial-gradient(circle at 50% 42%, rgba(216, 72, 31, 0.38), transparent 62%), var(--scrim);
 }
 
 /* --------------------------------------------------------------------------
@@ -2131,7 +2316,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   aspect-ratio: 1;
   border-radius: var(--r-md);
   overflow: hidden;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
   display: block;
@@ -2260,7 +2445,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .input {
   width: 100%;
-  background: var(--white);
+  background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: var(--r-sm);
   padding: 0.85rem 1.05rem;
@@ -2690,7 +2875,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   .reel { grid-template-columns: 1fr minmax(260px, 340px); }
 }
 
-.reel__title { color: var(--c-green); }
+.reel__title { color: var(--c-green-text); }
 .reel__meta { margin-top: 1.25rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 
 .reel__frame {
@@ -2698,7 +2883,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   aspect-ratio: 9 / 16;
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--ink);
+  background: var(--scrim);
   box-shadow: var(--shadow-lg);
   justify-self: center;
   width: 100%;
@@ -2736,7 +2921,7 @@ textarea.input { resize: vertical; min-height: 130px; }
    assumes. Matching the frame to the source keeps object-fit: cover from
    cropping the top and bottom away, which is where the structures are. */
 .reel--storm .reel__frame { aspect-ratio: 296 / 642; max-width: 300px; }
-.reel--storm .reel__title { color: var(--c-green); }
+.reel--storm .reel__title { color: var(--c-green-text); }
 
 /* --------------------------------------------------------------------------
    Delivery — getting it to town
@@ -2761,7 +2946,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--shadow-md);
-  background: var(--ink);
+  background: var(--scrim);
 }
 
 .dlv__tile img,
@@ -2798,7 +2983,7 @@ textarea.input { resize: vertical; min-height: 130px; }
 /* The montage was cut near square, so it gets a frame to match rather than
    being cropped into the upright one the reel and the storm clip use. */
 .reel--montage .reel__frame { aspect-ratio: 720 / 692; max-width: 420px; }
-.reel--montage .reel__title { color: var(--c-yellow-ink); }
+.reel--montage .reel__title { color: var(--c-yellow-text); }
 
 /* A poster has to be read, so it is shown whole rather than cropped to fill
    the tile the way a photograph is. */
@@ -2815,8 +3000,8 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 /* The journey used to be one 9,000px section on a single wash with no
    full-bleed moment in it. It is several sections now, alternating. */
-.jr-wash { background: linear-gradient(180deg, var(--c-lime-soft) 0%, var(--white) 70%); }
-.jr-wash--warm { background: linear-gradient(180deg, var(--white) 0%, var(--c-yellow-soft) 100%); }
+.jr-wash { background: linear-gradient(180deg, var(--c-lime-soft) 0%, var(--bg) 70%); }
+.jr-wash--warm { background: linear-gradient(180deg, var(--bg) 0%, var(--c-yellow-soft) 100%); }
 
 /* Outside a .wrap this is already page-width; it only needs its corners and
    margins dropped. No 100vw trick, which would overflow by a scrollbar. */
@@ -2886,7 +3071,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   margin-top: 0.35rem;
   padding: 0.65rem 0;
   background: none;
-  color: var(--step-deep, var(--c-green));
+  color: var(--step-text, var(--c-green-text));
   font-weight: 700;
   font-size: 0.95rem;
   transition: color 0.25s var(--ease);
@@ -2949,7 +3134,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   grid-template-columns: 1fr;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--white);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -2998,7 +3183,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   grid-template-columns: repeat(2, 1fr);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--white);
+  background: var(--surface);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -3045,7 +3230,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-yellow-ink);
+  color: var(--c-yellow-text);
   margin-top: 0.3rem;
 }
 
@@ -3153,3 +3338,58 @@ textarea.input { resize: vertical; min-height: 130px; }
        the only photographs with nothing on hover to lose. */
   }
 }
+
+/* ==========================================================================
+   The theme control
+   --------------------------------------------------------------------------
+   One panel divided by hairlines, like the skills chain and the follow
+   channels — a set of equal things, so it is the same object the rest of
+   the site already uses, just small enough to live on the nav bar.
+
+   Three real radios in a radiogroup rather than a cycling button, because a
+   cycling button cannot tell you what the other states are or which one you
+   are on without being pressed.
+   ========================================================================== */
+
+.theme {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  overflow: hidden;
+  flex: none;
+}
+
+.theme__opt {
+  display: grid;
+  place-items: center;
+  /* 34px square. Under the 44px ideal, but this sits in a 74px bar beside a
+     32px logo and a pill button, and a 44px control would be the loudest
+     thing on it. Comfortably over the 24px WCAG 2.5.8 floor, and the three
+     together make one 102px target cluster. */
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--ink-3);
+  border-left: 1px solid var(--line);
+  background: none;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.theme__opt:first-child { border-left: 0; }
+
+.theme__opt:hover { color: var(--ink); background: var(--paper); }
+
+.theme__opt.is-on {
+  color: var(--c-red);
+  background: var(--c-red-soft);
+}
+
+.theme__opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; }
+
+/* On the phone the control moves into the menu sheet, where there is room
+   for it to be a proper row rather than three icons squeezed next to the
+   burger. */
+.sheet .theme { width: 100%; justify-content: stretch; border-radius: var(--r-md); }
+.sheet .theme__opt { flex: 1; width: auto; height: 46px; }

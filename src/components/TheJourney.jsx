@@ -32,6 +32,7 @@ const steps = [
     alt: 'Rows of tomatoes growing in the open field at Mookane',
     color: 'var(--c-lime)',
     deep: 'var(--c-lime-ink)',
+    text: 'var(--c-lime-text)',
     soft: 'var(--c-lime-soft)',
     ink: true,
   },
@@ -47,6 +48,7 @@ const steps = [
     alt: 'Tomatoes ripening under the black net, the plants running along long coco-coir grower bags',
     color: 'var(--c-yellow)',
     deep: 'var(--c-yellow-ink)',
+    text: 'var(--c-yellow-text)',
     soft: 'var(--c-yellow-soft)',
     ink: true,
   },
@@ -62,6 +64,7 @@ const steps = [
     alt: 'Tomato plants heavy with fruit, each standing in its own grow bag down the row',
     color: 'var(--c-red)',
     deep: 'var(--c-red-deep)',
+    text: 'var(--c-red-text)',
     soft: 'var(--c-red-soft)',
   },
   {
@@ -82,6 +85,7 @@ const steps = [
     alt: 'Structures flattened across the yard in the rain',
     color: 'var(--c-green-lt)',
     deep: 'var(--c-green)',
+    text: 'var(--c-green-text)',
     soft: 'var(--c-green-soft)',
   },
   {
@@ -130,6 +134,7 @@ const steps = [
     focus: 'center 40%',
     color: 'var(--c-red)',
     deep: 'var(--c-red-deep)',
+    text: 'var(--c-red-text)',
     soft: 'var(--c-red-soft)',
   },
 ];
@@ -148,7 +153,7 @@ const Step = ({ step, index }) => {
   return (
     <Reveal
       className={`tl__step tl__step--${side} ${step.final ? 'tl__step--final' : ''}`}
-      style={{ '--step': step.color, '--step-deep': step.deep, '--step-soft': step.soft }}
+      style={{ '--step': step.color, '--step-deep': step.deep, '--step-text': step.text, '--step-soft': step.soft }}
       variant={step.final ? 'scale' : 'up'}
       delay={0.05}
     >
@@ -209,7 +214,7 @@ const Step = ({ step, index }) => {
               style={
                 step.final
                   ? { '--chip-bg': 'rgba(255,255,255,.2)', '--chip-fg': 'var(--white)' }
-                  : { '--chip-bg': step.soft, '--chip-fg': step.ink ? 'var(--ink-2)' : step.deep }
+                  : { '--chip-bg': step.soft, '--chip-fg': step.ink ? 'var(--ink-2)' : step.text }
               }
             >
               {tag}
@@ -262,7 +267,7 @@ const TheJourney = ({ standalone = false }) => {
       <Blob color="soft-red" size={300} bottom="12%" left="-10%" />
       <Blob color="yellow" size={220} top="30%" left="-6%" opacity={0.4} />
       <Blob color="yellow" size={14} top="18%" left="8%" />
-      <Tomato color="var(--c-yellow-ink)" size={100} top="8%" right="6%" opacity={0.15} rotate={10} outline />
+      <Tomato color="var(--c-yellow-text)" size={100} top="8%" right="6%" opacity={0.15} rotate={10} outline />
       <Tomato color="var(--c-lime)" size={90} bottom="6%" right="10%" opacity={0.16} rotate={-16} />
 
       {/* Lifted above the decorative blobs, which are positioned with z-index 0
@@ -279,7 +284,7 @@ const TheJourney = ({ standalone = false }) => {
           as={standalone ? 'h1' : 'h2'}
           eyebrow="The journey"
           dot="var(--c-lime)"
-          color="var(--c-lime-ink)"
+          color="var(--c-lime-text)"
           variant="left"
           title={<>How we got <span className="t-red">from there</span> to here.</>}
           lede="Five stops, from one plot of open soil to the houses standing again — by way of the afternoon it all came down."

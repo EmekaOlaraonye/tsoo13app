@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Arrow } from './ui/Icons';
+import ThemeToggle from './ui/ThemeToggle';
 import logoMark from '../assets/13icon.png';
 import dotsThirteen from '../assets/13nb-cropped.png';
 
@@ -115,6 +116,10 @@ const Navbar = () => {
             ))}
           </nav>
 
+          {/* Hidden on a phone, where it moves into the menu sheet — three
+              more icons beside the burger is not a trade worth making. */}
+          <div className="nav__theme"><ThemeToggle /></div>
+
           {/* Contact has no entry in the link row, so without this the
               header says nothing about where you are on that page. */}
           <Link
@@ -162,9 +167,16 @@ const Navbar = () => {
           </div>
         ))}
 
+        <div
+          className="sheet__item sheet__theme"
+          style={{ '--i': sheetLinks.length, marginTop: '1.75rem' }}
+        >
+          <ThemeToggle />
+        </div>
+
         <p
           className="eyebrow sheet__item"
-          style={{ '--eyebrow-dot': 'var(--c-yellow)', '--i': sheetLinks.length, marginTop: '2rem' }}
+          style={{ '--eyebrow-dot': 'var(--c-yellow)', '--i': sheetLinks.length + 1, marginTop: '1.5rem' }}
         >
           #AskFor13
         </p>

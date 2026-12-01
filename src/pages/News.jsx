@@ -199,7 +199,7 @@ const InterviewCard = () => (
       target="_blank"
       rel="noopener noreferrer"
       className="card"
-      style={{ '--card-accent': 'var(--c-yellow-ink)' }}
+      style={{ '--card-accent': 'var(--c-yellow-text)' }}
     >
       <div className="card__media">
         <Photo className="card__img" src="/farm/unccd-episode-4.jpg" alt="" />
@@ -219,7 +219,7 @@ const InterviewCard = () => (
         </span>
       </div>
       <div className="card__body">
-        <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-yellow-ink)' }}>{INTERVIEW.date}</p>
+        <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-yellow-text)' }}>{INTERVIEW.date}</p>
         <h2 className="card__title">{INTERVIEW.title}</h2>
         <span className="card__rule" />
         <p className="body-sm">{INTERVIEW.body}</p>
@@ -263,7 +263,7 @@ const News = () => {
           as="h1"
           eyebrow="Fresh off the vine"
           dot="var(--c-green-lt)"
-          color="var(--c-green)"
+          color="var(--c-green-text)"
           title={<>The <span className="t-red">news</span>.</>}
           lede="Press, recognitions and notes from the field — each one linked to its source."
         />

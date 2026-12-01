@@ -22,7 +22,7 @@ const Montage = () => {
   return (
     <div className="reel reel--montage reel--flip">
       <Reveal variant="left" className="reel__copy">
-        <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-yellow-ink)', marginBottom: '1rem' }}>
+        <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-yellow-text)', marginBottom: '1rem' }}>
           2025, end to end
         </p>
         <h2 className="display display--md reel__title">The whole year, in one run.</h2>

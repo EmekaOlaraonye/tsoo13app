@@ -68,7 +68,7 @@ const VideoSection = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="section" id="film" style={{ background: 'var(--white)' }}>
+    <section className="section" id="film" style={{ background: 'var(--bg)' }}>
       <Blob color="soft-yellow" size={460} top="-16%" right="-14%" />
       <Blob color="red" size={16} top="12%" left="10%" />
       <Blob color="lime" size={26} bottom="10%" right="8%" />

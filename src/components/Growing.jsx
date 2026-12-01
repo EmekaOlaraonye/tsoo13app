@@ -52,7 +52,7 @@ const Growing = ({ standalone = false }) => (
         as={standalone ? 'h1' : 'h2'}
         eyebrow="How it grows"
         dot="var(--c-lime)"
-        color="var(--c-green)"
+        color="var(--c-green-text)"
         title={<>Soilless, and fed <span className="t-red">by the litre</span>.</>}
         lede="The crop never goes in the ground. Every plant stands in its own bag of substrate with a drip line run to it, so water and feed are measured to the plant instead of poured at a field. No soil also means no soil-borne disease carried from one crop into the next. The water comes off our own borehole — it is printed on the front of every bag."
       />

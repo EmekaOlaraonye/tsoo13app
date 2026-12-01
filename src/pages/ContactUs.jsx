@@ -145,7 +145,7 @@ const ContactUs = () => {
                   href={`tel:${number.replace(/\s+/g, '')}`}
                   style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem', color: 'var(--ink-2)', fontWeight: 600 }}
                 >
-                  <span style={{ color: 'var(--c-yellow-ink)', display: 'flex' }}><Phone size={17} /></span>
+                  <span style={{ color: 'var(--c-yellow-text)', display: 'flex' }}><Phone size={17} /></span>
                   {number}
                 </a>
               ))}
@@ -190,7 +190,7 @@ const ContactUs = () => {
                   <span style={{ color: 'var(--c-red)', display: 'inline-flex', marginBottom: '1.25rem' }}>
                     <Check size={48} />
                   </span>
-                  <h2 className="display display--md" style={{ marginBottom: '0.75rem', color: 'var(--c-green)' }}>
+                  <h2 className="display display--md" style={{ marginBottom: '0.75rem', color: 'var(--c-green-text)' }}>
                     You&apos;re in the loop.
                   </h2>
                   <p className="body-sm" style={{ maxWidth: '30ch', margin: '0 auto' }}>

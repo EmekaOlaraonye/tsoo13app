@@ -33,7 +33,7 @@ const ProcessFlow = () => (
       <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-red)', marginBottom: '1rem' }}>
         Start to finish
       </p>
-      <h2 className="display display--md" style={{ color: 'var(--c-green)', marginBottom: '0.5rem' }}>
+      <h2 className="display display--md" style={{ color: 'var(--c-green-text)', marginBottom: '0.5rem' }}>
         How one tomato<br />gets to you.
       </h2>
     </Reveal>
