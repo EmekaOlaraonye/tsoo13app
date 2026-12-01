@@ -6,10 +6,16 @@ export const THEME_KEY = 'tsoo13-theme';
 /**
  * Light / Dark / System.
  *
- * "System" is stored as the absence of a choice: no data-theme attribute at
- * all, which lets the prefers-color-scheme query in the stylesheet decide.
- * Light and Dark write the attribute and beat the operating system. That is
- * the whole mechanism — the CSS does the work, this sets one attribute.
+ * Light is the default, and it is the absence of a choice: no data-theme
+ * attribute at all. Dark and System each write the attribute, and the
+ * stylesheet does the rest — the media query fires only for
+ * [data-theme='system'].
+ *
+ * Light rather than System as the default is deliberate. Light is the
+ * site's design, a white canvas with brand-colour moments, and a first
+ * visit should show it to everybody — including the many people whose phone
+ * turns itself dark at sunset without them having asked any website for it.
+ * Dark is there for whoever wants it; it is just not assumed.
  *
  * The same read happens in a blocking script in index.html before the first
  * paint, so a reader who chose dark never gets a white flash on the way in.
@@ -28,20 +34,20 @@ const OPTIONS = [
 const read = () => {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return v === 'light' || v === 'dark' ? v : 'system';
+    return v === 'dark' || v === 'system' ? v : 'light';
   } catch {
-    // Private windows and blocked storage both throw. Falling back to
-    // system is the honest answer: we do not know what they picked.
-    return 'system';
+    // Private windows and blocked storage both throw. Light is the right
+    // fallback for the same reason it is the default.
+    return 'light';
   }
 };
 
-let current = typeof document === 'undefined' ? 'system' : read();
+let current = typeof document === 'undefined' ? 'light' : read();
 const listeners = new Set();
 
 const apply = (value) => {
   const root = document.documentElement;
-  if (value === 'system') root.removeAttribute('data-theme');
+  if (value === 'light') root.removeAttribute('data-theme');
   else root.dataset.theme = value;
 
   // Keep the browser chrome in step, or the address bar stays white above a
@@ -56,7 +62,7 @@ const apply = (value) => {
 const setTheme = (value) => {
   current = value;
   try {
-    if (value === 'system') localStorage.removeItem(THEME_KEY);
+    if (value === 'light') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, value);
   } catch {
     // The choice still holds for this page.
@@ -71,7 +77,7 @@ const subscribe = (l) => {
 };
 
 const ThemeToggle = () => {
-  const theme = useSyncExternalStore(subscribe, () => current, () => 'system');
+  const theme = useSyncExternalStore(subscribe, () => current, () => 'light');
 
   // On System, follow the operating system if it changes while the page is
   // open — otherwise the theme-color meta goes stale at sunset.

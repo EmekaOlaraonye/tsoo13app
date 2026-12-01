@@ -97,9 +97,15 @@
    Dark
    --------------------------------------------------------------------------
    Two selectors, one set of values. [data-theme='dark'] is the explicit
-   choice; the media query is the system setting, and it is held back by
-   :not([data-theme='light']) so that choosing light explicitly beats a dark
-   operating system. That is the whole of what "System" means here.
+   choice; the media query only fires for [data-theme='system'], which is
+   also an explicit choice.
+
+   Nothing at all on the root means light. That is deliberate: light is the
+   site's design — a white canvas with brand-colour moments — and a first
+   visit should show it to everybody, including the growing number of people
+   whose phone sets itself to dark at sunset without them ever asking a
+   website for it. Dark is here for whoever wants it, and System for whoever
+   wants to be followed; neither is assumed.
 
    The ground is #14150F, which is not a new colour — it is --ink, the
    brand's own near-black, which has an olive cast that keeps the page
@@ -120,10 +126,9 @@
 /* ==========================================================================
    Dark
    --------------------------------------------------------------------------
-   The same values twice, which pure CSS gives no way around: once for the
-   explicit choice, once for the system setting. The system one is held back
-   by :not([data-theme='light']) so that choosing Light beats a dark
-   operating system — that is the whole of what the three-way control means.
+   The same values twice, which pure CSS gives no way around: once for
+   [data-theme='dark'], once for [data-theme='system'] on a dark machine.
+   An unset root is light, so light is what a first visit gets.
 
    Nothing here is a new colour. The ground is the brand's own near-black
    and every brand value is either untouched or swapped for the other
@@ -190,7 +195,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root[data-theme='system'] {
     color-scheme: dark;
 
     /* Neutrals: the ground is --ink, the brand's own near-black. Its olive

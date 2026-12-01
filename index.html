@@ -18,13 +18,16 @@
     <!-- Read the saved theme before the first paint. Without this, a reader
          who chose dark gets a white page for one frame on every navigation,
          which is worse than not offering the choice. Deliberately blocking
-         and deliberately tiny; it sets one attribute and nothing else. -->
+         and deliberately tiny; it sets one attribute and nothing else.
+
+         Nothing stored means light, so a first visit needs no attribute at
+         all and this does nothing — which is the common case. -->
     <script>
       (function () {
         try {
           var t = localStorage.getItem('tsoo13-theme');
-          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (t === 'dark' || t === 'system') document.documentElement.setAttribute('data-theme', t);
+          var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           var m = document.querySelector('meta[name="theme-color"]');
           if (m && dark) m.setAttribute('content', '#14150F');
         } catch (e) {}
