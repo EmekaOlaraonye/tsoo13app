@@ -1,79 +1,80 @@
 /**
- * Write a real HTML page for every route, after the build.
+ * Give every route its own HTML file after the build.
  *
  * ----------------------------------------------------------------------------
- * The problem this fixes
+ * What this fixes
  * ----------------------------------------------------------------------------
  * The site is a single-page app, so every route was served the same
- * index.html. Two things followed from that, and both cost the farm:
+ * index.html — and WhatsApp, Facebook and X read share tags out of the HTML
+ * without running any JavaScript. So a link to the Team said "Farming.
+ * Creating. Growing." over the homepage photograph, and so did a link to
+ * the Goods. Every link to this site looked like the same link.
  *
- *   1. Every link shared anywhere showed the same card. A link to the Team
- *      said "Farming. Creating. Growing." over the homepage photograph, and
- *      so did a link to the Goods. WhatsApp, Facebook and X read the tags
- *      out of the HTML and do not run JavaScript, so there was nothing else
- *      for them to read.
- *   2. A crawler that does not run JavaScript saw 42 bytes of empty div.
- *
- * This loads each route in a real browser, takes the HTML the app produced,
- * gives it that route's own title, description and share card, and writes it
- * to dist/<route>/index.html. Vercel serves the file that matches the path
- * before falling back to the SPA, so each route now arrives as itself.
+ * This copies the built shell once per route and gives each copy its own
+ * title, description, canonical and share card, plus the farm's structured
+ * data. dist/team/index.html, dist/goods/index.html, and so on.
  *
  * ----------------------------------------------------------------------------
- *     npx vite build
- *     npx vite preview --port 4310 &
- *     node scripts/prerender.mjs http://localhost:4310 https://tsoo13.co.bw
+ * What it deliberately does NOT do
  * ----------------------------------------------------------------------------
- * The second argument is the public origin the tags should point at. It
- * defaults to the Vercel address; pass the real domain once it serves.
+ * It does not render the body. Doing that means running a real browser
+ * during the deploy, which means installing playwright and downloading
+ * chromium on every build — a couple of minutes and a new way for the
+ * deploy to fail, on a site that is currently deploying fine.
+ *
+ * What that costs is small and worth naming: a crawler that does not run
+ * JavaScript still sees an empty div where the page content should be.
+ * Google and Bing both run it, and the social crawlers only ever read the
+ * <head>, which is now correct per route. So the thing this was for is
+ * fixed, and the part left undone is the part almost nothing reads.
+ *
+ * ----------------------------------------------------------------------------
+ *     node scripts/prerender.mjs [publicOrigin]
+ *
+ * publicOrigin defaults to the Vercel address. Pass https://tsoo13.co.bw
+ * once the domain serves, or better, let scripts/set-site-url.mjs do it.
+ * ----------------------------------------------------------------------------
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
-const BASE = process.argv[2] || 'http://localhost:4310';
-const ORIGIN = (process.argv[3] || 'https://13way-app.vercel.app').replace(/\/$/, '');
+const ORIGIN = (process.argv[2] || 'https://13way-app.vercel.app').replace(/\/$/, '');
+const DIST = 'dist';
 
 const { ROUTE_META } = await import('../src/routeMeta.js');
 
-let chromium;
-try {
-  ({ chromium } = require('playwright'));
-} catch {
-  ({ chromium } = await import(
-    'file:///C:/Users/olara/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
-  ));
+const shellPath = path.join(DIST, 'index.html');
+if (!fs.existsSync(shellPath)) {
+  console.error('prerender: no dist/index.html — run `vite build` first');
+  process.exit(1);
 }
+const shell = fs.readFileSync(shellPath, 'utf8');
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
- * Structured data, so the farm can be a result on a map rather than only a
- * website. Everything in here is already stated on the site — the name, the
- * village, the two numbers, the sales address, the two social accounts.
- * No street address, no opening hours and no coordinates, because nobody
- * has given me those and a guessed address is worse than none.
+ * Structured data, so the farm can turn up as a place rather than only a
+ * website. Everything here is already stated on the site: the name, the
+ * village, the two numbers, the sales address, the two accounts.
+ *
+ * No street address, no opening hours and no coordinates. Nobody has given
+ * me those, and a guessed address on a map is worse than no address at all.
  */
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': ORIGIN + '/#organization',
+  '@id': `${ORIGIN}/#organization`,
   name: 'TSOO...13',
   alternateName: 'Tsoo 13',
   description:
     'A commercial tomato farm at Mookane Village, Botswana. Home grown, hand picked tomatoes grown hydroponically on borehole water.',
-  url: ORIGIN + '/',
-  logo: ORIGIN + '/icon-512.png',
-  image: ORIGIN + '/share-card.jpg',
+  url: `${ORIGIN}/`,
+  logo: `${ORIGIN}/icon-512.png`,
+  image: `${ORIGIN}/share-card.jpg`,
   email: 'sales@tsoo13.co.bw',
   telephone: ['+26772706511', '+26778312782'],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Mookane Village',
-    addressCountry: 'BW',
-  },
+  address: { '@type': 'PostalAddress', addressLocality: 'Mookane Village', addressCountry: 'BW' },
   sameAs: [
     'https://www.instagram.com/_13way_/',
     'https://www.facebook.com/share/1BjkxxYZkf/?mibextid=wwXIfr',
@@ -81,10 +82,9 @@ const jsonLd = {
 };
 
 const headFor = (route, meta) => {
-  const url = ORIGIN + (route === '/' ? '/' : route);
+  const url = ORIGIN + route;
   const img = ORIGIN + meta.image;
-  return `
-    <title>${esc(meta.title)}</title>
+  return `    <title>${esc(meta.title)}</title>
     <meta name="description" content="${esc(meta.description)}" />
     <link rel="canonical" href="${esc(url)}" />
     <meta property="og:site_name" content="TSOO...13" />
@@ -102,56 +102,46 @@ const headFor = (route, meta) => {
     <meta name="twitter:title" content="${esc(meta.title)}" />
     <meta name="twitter:description" content="${esc(meta.description)}" />
     <meta name="twitter:image" content="${esc(img)}" />
-    <meta name="twitter:image:alt" content="${esc(meta.title)}" />`;
+    <meta name="twitter:image:alt" content="${esc(meta.title)}" />
+    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  </head>`;
 };
 
-const browser = await chromium.launch();
-// reducedMotion so the reveal animations settle at their final state rather
-// than being captured mid-fade at opacity 0.
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+// The shell's own tags come out, or each page ends up carrying two of
+// everything and the crawler picks whichever it likes.
+const strip = (html) =>
+  html
+    .replace(/[ \t]*<title>[\s\S]*?<\/title>\r?\n?/i, '')
+    .replace(/[ \t]*<meta\s+name="description"[^>]*>\r?\n?/gi, '')
+    .replace(/[ \t]*<link\s+rel="canonical"[^>]*>\r?\n?/gi, '')
+    .replace(/[ \t]*<meta\s+property="og:[^"]*"[^>]*>\r?\n?/gi, '')
+    .replace(/[ \t]*<meta\s+name="twitter:[^"]*"[^>]*>\r?\n?/gi, '')
+    // The Open Graph comment in index.html explains tags that are no longer
+    // there once this has run.
+    .replace(/[ \t]*<!--\s*Open Graph requires[\s\S]*?-->\r?\n?/i, '');
+
+const stripped = strip(shell);
+if (/og:title/i.test(stripped)) {
+  console.error('prerender: the shell still has og tags after stripping — check the patterns');
+  process.exit(1);
+}
 
 let written = 0;
 for (const [route, meta] of Object.entries(ROUTE_META)) {
-  const page = await ctx.newPage();
-  await page.goto(BASE + route, { waitUntil: 'networkidle' });
-  // Walk the whole page so everything behind a reveal or a lazy route chunk
-  // is in the DOM before the HTML is taken.
-  await page.evaluate(async () => {
-    const step = window.innerHeight * 0.8;
-    for (let y = 0; y < document.body.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 110));
-    }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(600);
-
-  let html = await page.content();
-  await page.close();
-
-  // Strip the tags Vite's shell carries so the route's own can replace them,
-  // rather than ending up with two of each.
-  html = html
-    .replace(/\s*<title>[\s\S]*?<\/title>/i, '')
-    .replace(/\s*<meta\s+name="description"[^>]*>/gi, '')
-    .replace(/\s*<link\s+rel="canonical"[^>]*>/gi, '')
-    .replace(/\s*<meta\s+property="og:[^"]*"[^>]*>/gi, '')
-    .replace(/\s*<meta\s+name="twitter:[^"]*"[^>]*>/gi, '')
-    // Whatever theme the capture happened to run in must not be baked in,
-    // or it would override the reader's own choice before their script runs.
-    .replace(/<html([^>]*)\sdata-theme="[^"]*"/i, '<html$1');
-
-  html = html.replace(
-    '</head>',
-    `${headFor(route, meta)}\n    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`,
-  );
-
-  const outDir = route === '/' ? 'dist' : path.join('dist', route.replace(/^\//, ''));
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  const html = stripped.replace('</head>', headFor(route, meta));
+  if (route === '/') {
+    fs.writeFileSync(path.join(DIST, 'index.html'), html);
+  } else {
+    const slug = route.replace(/^\//, '');
+    // Both shapes on purpose. A static host may look for team.html or for
+    // team/index.html depending on whether clean URLs are on, and writing
+    // both means the answer is the same either way. They are about 4KB
+    // each, so the duplication costs nothing worth counting.
+    fs.mkdirSync(path.join(DIST, slug), { recursive: true });
+    fs.writeFileSync(path.join(DIST, slug, 'index.html'), html);
+    fs.writeFileSync(path.join(DIST, `${slug}.html`), html);
+  }
   written += 1;
-  console.log(`  ${route.padEnd(13)} ${(html.length / 1024).toFixed(0).padStart(4)} KB  ${meta.image}`);
 }
 
-await browser.close();
-console.log(`\n${written} routes written into dist/`);
+console.log(`prerender: ${written} routes, share tags and structured data, origin ${ORIGIN}`);
