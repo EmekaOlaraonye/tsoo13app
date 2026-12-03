@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import RipenRail from './ui/RipenRail';
 import ToTop from './ui/ToTop';
+import { titleFor } from '../routeMeta';
 import Ambience from './ui/Ambience';
 
 /**
@@ -22,18 +23,6 @@ const RouteFallback = () => (
  * and so was the browser history. The page name leads, because that is the
  * part a truncated tab actually shows.
  */
-const TITLES = {
-  '/': 'TSOO...13 — Farming. Creating. Growing.',
-  '/grows': 'How It Grows — TSOO...13',
-  '/journey': 'The Journey — TSOO...13',
-  '/follow': 'Follow Us — TSOO...13',
-  '/goods': 'The Goods — TSOO...13',
-  '/team': 'The Team — TSOO...13',
-  '/news': 'The News — TSOO...13',
-  '/gallery': 'Gallery — TSOO...13',
-  '/contact-us': 'Contact Us — TSOO...13',
-  '/sitemap': 'Site map — TSOO...13',
-};
 
 const Layout = () => {
   const { pathname, hash } = useLocation();
@@ -44,7 +33,7 @@ const Layout = () => {
 
   useEffect(() => {
     const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-    document.title = TITLES[clean] || 'Page not found — TSOO...13';
+    document.title = titleFor(clean);
   }, [pathname]);
 
   useEffect(() => {
