@@ -1847,6 +1847,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav__links { display: none; align-items: center; gap: 2rem; }
 
 @media (min-width: 920px) { .nav__links { display: flex; } }
+@media (min-width: 920px) and (max-width: 1099px) { .nav__links { gap: 1.25rem; } }
 
 .nav__link {
   position: relative;
@@ -1882,7 +1883,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav__theme { display: none; }
 @media (min-width: 920px) { .nav__theme { display: inline-flex; } }
 
-.nav__cta { display: none; }
+/* flex: none and nowrap because this is a pill with a label in it, and
+   without them flex shrinks it until the words wrap. Between 920 and
+   1040px it was being squeezed from 143px down to 59px and "Get in touch"
+   was stacking onto three lines inside a blob. */
+.nav__cta { display: none; flex: none; white-space: nowrap; }
 @media (min-width: 920px) { .nav__cta { display: inline-flex; padding: 0.6rem 1.3rem; font-size: 0.85rem; } }
 
 .nav__burger {
@@ -3774,6 +3779,14 @@ textarea.input { resize: vertical; min-height: 130px; }
 }
 
 @media (min-width: 920px) { .searchbtn { display: inline-flex; } }
+
+/* The bar gained a search button and a three-way theme control, and those
+   two together need about 160px that the 920px breakpoint was never sized
+   for. Below 1100 the word goes and the magnifier speaks for itself. */
+@media (min-width: 920px) and (max-width: 1099px) {
+  .searchbtn__hint { display: none; }
+  .searchbtn { padding: 0 0.5rem; }
+}
 
 .searchbtn:hover { color: var(--ink); border-color: var(--line-strong); }
 .searchbtn:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
