@@ -33,7 +33,7 @@ const IMAGES = {
 };
 
 const DestinationCard = ({ item, index }) => (
-  <Reveal delay={(index % 4) * 0.07}>
+  <Reveal variant="deep" delay={(index % 4) * 0.07}>
     <Link to={item.to} className="card" style={{ '--card-accent': item.color }}>
       <div className="card__media">
         <Photo className="card__img" src={IMAGES[item.to].src} alt="" />

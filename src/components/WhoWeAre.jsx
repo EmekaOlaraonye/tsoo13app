@@ -43,7 +43,7 @@ const stats = [
 ];
 
 const PillarCard = ({ item, index }) => (
-  <Reveal delay={index * 0.08}>
+  <Reveal variant="deep" delay={index * 0.08}>
     <article
       className="card"
       style={{ '--card-accent': item.color, overflow: 'hidden' }}

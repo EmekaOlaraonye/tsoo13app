@@ -140,7 +140,7 @@ const NewsCard = ({ item, index }) => {
     : {};
 
   return (
-  <Reveal delay={(index % 2) * 0.08} className={item.lead ? 'is-lead' : undefined}>
+  <Reveal variant="deep" delay={(index % 2) * 0.08} className={item.lead ? 'is-lead' : undefined}>
     <Tag
       {...linkProps}
       className={`card${item.url ? '' : ' card--static'}`}

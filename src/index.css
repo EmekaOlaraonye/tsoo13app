@@ -528,20 +528,76 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .btn svg { transition: transform 0.35s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
+
+/* A glimmer that crosses the button once on hover. A band of white, skewed
+   so it reads as light catching an edge rather than a rectangle sliding
+   past, parked off to the left until it is wanted.
+
+   It is an animation rather than a transition on purpose: a transition
+   would run backwards when the pointer leaves, dragging the shine back
+   across in reverse, which looks like a mistake. An animation plays once,
+   forwards, every time the pointer arrives. */
+.btn { position: relative; overflow: hidden; }
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -40%;
+  width: 38%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  transform: translateX(0) skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover::after { animation: btn-shine 0.82s var(--ease) 1; }
+}
+
+@keyframes btn-shine {
+  0% { opacity: 0; transform: translateX(0) skewX(-18deg); }
+  14% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(420%) skewX(-18deg); }
+}
 .btn:hover svg { transform: translate(3px, -3px); }
 .btn:active { transform: translateY(0); }
 
-/* White on --c-red is 3.31:1. The deep red is the same orange a shade
-   down and clears AA, so the most-clicked thing on the site is legible;
-   --c-red stays the graphic colour everywhere text is not sitting on it. */
-.btn--red { background: var(--c-red-deep); color: var(--white); box-shadow: 0 12px 26px -14px var(--c-red); }
-.btn--red:hover { background: #9C430B; box-shadow: 0 18px 34px -14px var(--c-red); }
+/* A gradient made only of colours the palette already had, and every stop
+   of it chosen so white still reads on top.
+   
+   That last part is the whole difficulty. White on --c-red is 3.31:1 —
+   which is why this button was never --c-red in the first place — so a
+   gradient cannot simply run between the brand red and a darker one: the
+   light end would fail, and it would fail in the middle of the most
+   clicked thing on the site. These three all carry white:
+   
+     --c-yellow-ink  #966709   4.95:1
+     --c-red-deep    #B44E0D   5.20:1
+     #9C430B                   6.52:1   (already the old hover colour)
+   
+   and the midpoints between them sit between those figures, so there is
+   no point along the sweep where the label drops below AA. It also
+   happens to be the farm's own sun: ochre into red. */
+.btn--red {
+  background: linear-gradient(135deg, var(--c-yellow-ink) 0%, var(--c-red-deep) 52%, #9C430B 100%);
+  color: var(--white);
+  box-shadow: 0 12px 26px -14px var(--c-red);
+}
+
+/* No colour change on hover: a gradient is a background-image and those do
+   not transition, so swapping it would snap rather than ease. The lift,
+   the deeper shadow and the shine are the hover. */
+.btn--red:hover { box-shadow: 0 18px 34px -14px var(--c-red); }
 
 .btn--ink { background: var(--ink); color: var(--bg); }
 .btn--ink:hover { background: var(--c-green); }
 
-.btn--green { background: var(--c-green-lt); color: var(--white); }
-.btn--green:hover { background: var(--c-green); }
+/* --c-green, not --c-green-lt: white on the lighter green is 3.43:1.
+   Unused at the moment, which is the only reason nothing flagged it. */
+.btn--green { background: var(--c-green); color: var(--white); }
+.btn--green:hover { background: var(--c-green-lt); color: var(--ink); }
 
 .btn--yellow { background: var(--c-yellow); color: var(--ink); }
 .btn--yellow:hover { background: var(--c-lime); }
@@ -660,12 +716,30 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
   will-change: transform;
   height: 100%;
+  /* One transform, composed from parts, so the lift on hover and the lean
+     towards the pointer cannot fight over the property. Two rules both
+     setting `transform` means the last one wins and the other silently
+     does nothing — which is how the hover zoom nearly got lost once
+     already. CardTilt.jsx writes --tilt-x and --tilt-y; the hover rule
+     below writes --lift; neither knows about the other. */
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0px;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  --lift: -6px;
   box-shadow: var(--shadow-md);
   border-color: var(--card-accent, var(--line-strong));
+}
+
+/* While the pointer is actually on the card, the transform follows it with
+   no transition — easing towards a moving target is what makes these feel
+   like treacle. The transition comes back the moment the pointer leaves,
+   so the card settles rather than snapping flat. */
+.card.is-tilting {
+  transition: box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
 }
 
 .card__media {

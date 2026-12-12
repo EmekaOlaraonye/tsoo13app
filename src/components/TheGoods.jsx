@@ -53,7 +53,7 @@ const produce = [
 ];
 
 const ProduceCard = ({ item, index }) => (
-  <Reveal delay={(index % 4) * 0.07}>
+  <Reveal variant="deep" delay={(index % 4) * 0.07}>
     <article className="card" style={{ '--card-accent': item.color }}>
       <div className="card__media">
         <Photo className="card__img" src={item.image} alt={item.alt} />

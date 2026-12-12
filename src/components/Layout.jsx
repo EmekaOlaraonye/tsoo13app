@@ -7,6 +7,7 @@ import RipenRail from './ui/RipenRail';
 import ToTop from './ui/ToTop';
 import { titleFor } from '../routeMeta';
 import Ambience from './ui/Ambience';
+import CardTilt from './ui/CardTilt';
 
 /**
  * Holds the page's height while a route chunk is in flight, so the footer
@@ -87,6 +88,8 @@ const Layout = () => {
       <ToTop />
       {/* Renders nothing until siteConfig.AMBIENCE.src points at a file. */}
       <Ambience />
+      {/* Mounts one delegated pointer listener; renders nothing. */}
+      <CardTilt />
     </>
   );
 };
