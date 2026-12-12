@@ -3906,3 +3906,83 @@ textarea.input { resize: vertical; min-height: 130px; }
   text-transform: uppercase;
   color: var(--c-red);
 }
+
+/* ==========================================================================
+   Gradients
+   --------------------------------------------------------------------------
+   Built only from colours the palette already had. Three places, and the
+   reason they look so different from each other is contrast.
+
+   On a CARD or a SECTION the text is dark ink on a pale ground, so a tint
+   can be generous — nothing there is close to failing. On the BUTTON the
+   text is white, and white on --c-red is 3.31:1, so every stop of a fill
+   under that label has to stay dark. That is why the button's own fill is
+   a quiet ochre-to-red and the colour that actually shows is in a ring
+   around it, where no text sits.
+   ========================================================================== */
+
+/* ---- Cards: each one washed with its own accent ------------------------
+   Every card already carries --card-accent for its rule, arrow and hover
+   border, so the surface can be tinted with the same colour and each card
+   quietly belongs to its destination — the Journey card limes, the Goods
+   card reds.
+
+   It runs DOWNWARDS, deepening towards the foot of the card. The first
+   attempt ran from the top-left corner and was invisible, because the top
+   of a card is a photograph: by the time any surface was showing, the
+   gradient had already reached plain white. The only part of a card you
+   actually see the background of is the text block at the bottom, so that
+   is where the colour has to be.
+
+   16% over the surface. Dark text on that is still far above AA in both
+   themes, and the flat --surface declared above is the fallback for any
+   browser without color-mix. */
+.card {
+  background: var(--surface);
+  background:
+    linear-gradient(
+      184deg,
+      var(--surface) 34%,
+      color-mix(in srgb, var(--card-accent, var(--c-red)) 16%, var(--surface)) 100%
+    );
+}
+
+/* ---- Section grounds: the field into the sun --------------------------- */
+.section--paper {
+  background: var(--paper);
+  background: linear-gradient(176deg, var(--c-lime-soft) 0%, var(--paper) 44%, var(--c-yellow-soft) 100%);
+}
+
+/* The hero warms towards the bottom, so the page starts white at the top
+   of the window and has colour in it by the time you reach the chips. */
+.hero {
+  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 38%, var(--c-yellow-soft) 100%);
+}
+
+/* ---- The button's ring -------------------------------------------------
+   The fill cannot be bright, so the brightness goes around the outside
+   where there is no label to keep legible. Two pixels of the real palette
+   — sun yellow, brand red, field lime — drawn with the mask-composite
+   trick, which paints a gradient into the padding box only and punches
+   the middle out of it. A browser without mask-composite simply does not
+   see it; nothing moves and nothing breaks. */
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+  .btn--red::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--c-yellow) 0%, var(--c-red) 46%, var(--c-lime) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.85;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+  }
+
+  .btn--red:hover::before { opacity: 1; }
+}
