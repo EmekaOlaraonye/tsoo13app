@@ -208,12 +208,19 @@ const Hero = () => {
             times and then rests, and it fades out with the rest of the
             hero as soon as the reader has started on their own. */}
         <motion.div className="hero__cue" style={{ opacity: fade }}>
+          {/* The visible word is the invitation; the accessible name adds
+              the destination. It said "Who we are", which is also the
+              eyebrow of the section it lands on — and the two are on
+              screen together while the cue fades, which read as a stutter.
+              The accessible name still opens with the visible text, so
+              Label in Name (2.5.3) holds. */}
           <button
             type="button"
             className="hero__cue-btn"
             onClick={toWhoWeAre}
+            aria-label="Start here — jump to Who we are"
           >
-            <span className="hero__cue-label">Who we are</span>
+            <span className="hero__cue-label">Start here</span>
             <ChevronDown size={18} className="hero__cue-arrow" aria-hidden="true" />
           </button>
         </motion.div>

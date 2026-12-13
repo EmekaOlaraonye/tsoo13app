@@ -789,7 +789,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   gap: 0.6rem;
   max-width: 46rem;
   margin-inline: auto;
-  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
   position: relative;
   z-index: 1;
 }
@@ -4153,6 +4153,21 @@ textarea.input { resize: vertical; min-height: 130px; }
       var(--surface) 34%,
       color-mix(in srgb, var(--card-accent, var(--c-red)) var(--wash), var(--wash-base)) 100%
     );
+}
+
+/* ---- The hero's own join ------------------------------------------------
+   The hero and the section under it sit flush, but their padding stacks:
+   52px below the chip row plus 128px above the next heading left 180px of
+   nothing at the top of the homepage, which measured as a gap rather than
+   as breathing room. Both halves come down — the chips to about 36px and
+   this first section to 5.5vw — for roughly 105px at desktop, which still
+   separates two sections without opening a hole between them.
+
+   Only the section the hero hands over to. Every other section on every
+   other page keeps the full rhythm, which is doing its job everywhere the
+   page above is not a hero that already ends in whitespace. */
+.hero + .section {
+  padding-top: clamp(3rem, 5.5vw, 5rem);
 }
 
 /* ---- Section grounds: the field into the sun --------------------------- */
