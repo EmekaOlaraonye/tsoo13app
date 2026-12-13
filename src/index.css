@@ -106,12 +106,12 @@
    choice; the media query only fires for [data-theme='system'], which is
    also an explicit choice.
 
-   Nothing at all on the root means light. That is deliberate: light is the
-   site's design — a white canvas with brand-colour moments — and a first
-   visit should show it to everybody, including the growing number of people
-   whose phone sets itself to dark at sunset without them ever asking a
-   website for it. Dark is here for whoever wants it, and System for whoever
-   wants to be followed; neither is assumed.
+   Nothing in storage means System, which is the default: a reader whose
+   device has gone dark has already said what they want. Only an explicit
+   Light leaves the root bare. (This was Light for a while, on the argument
+   that light is the site's design and every first visit should see it.
+   Changed on Setho's call, and the site is now worth looking at either
+   way, which it was not when that decision was taken.)
 
    The ground is #14150F, which is not a new colour — it is --ink, the
    brand's own near-black, which has an olive cast that keeps the page
@@ -134,7 +134,7 @@
    --------------------------------------------------------------------------
    The same values twice, which pure CSS gives no way around: once for
    [data-theme='dark'], once for [data-theme='system'] on a dark machine.
-   An unset root is light, so light is what a first visit gets.
+   System is the default, so a dark machine gets dark on a first visit.
 
    Nothing here is a new colour. The ground is the brand's own near-black
    and every brand value is either untouched or swapped for the other
@@ -1990,7 +1990,58 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav__link:hover { color: var(--ink); }
 .nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav__link.is-active { color: var(--ink); }
-.nav__link.is-active::after { transform: scaleX(1); background: var(--c-lime); }
+.nav__link.is-active::after { transform: scaleX(1); }
+
+/* Every link used to mark itself in the same lime. Each one now carries
+   the colour of the page it opens, which is the colour that page is
+   already using for its own rules and arrows — so the bar and the page
+   agree before you have clicked anything. */
+.nav__link::after { background: var(--dot, var(--c-red)); }
+
+/* ---- The caption under a hovered link ---------------------------------
+   The sentence belongs to the page, not to the bar: these are the same
+   one-liners the site map shows, read from the same file. It is positioned
+   by a custom property set from the hovered link's own left edge, so it
+   starts under the word rather than under the middle of the bar.
+
+   Hover only. On touch there is no hover, nothing would ever show it, and
+   a caption that appears on tap would fight the tap that opens the link. */
+.nav__peek {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 920px) {
+  .nav__peek {
+    display: block;
+    position: absolute;
+    top: calc(var(--nav-h) - 10px);
+    left: var(--peek-x, 0);
+    max-width: 34ch;
+    padding: 0.5rem 0.8rem 0.55rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--peek-dot, var(--c-red));
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+  }
+
+  .nav__peek.is-on {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__peek { transition: opacity 0.2s linear; transform: none; }
+  .nav__peek.is-on { transform: none; }
+}
 
 /* The theme control follows the link row: on the bar at 920px and up, in
    the menu sheet below that. */
@@ -2236,14 +2287,56 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   z-index: 1;
 }
 
+.hero__cue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.55rem 0.5rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.hero__cue-btn:hover {
+  color: var(--ink);
+  border-color: var(--c-green-lt);
+  transform: translateY(2px);
+}
+
+.hero__cue-btn:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 3px; }
+
 .hero__cue-arrow {
-  opacity: 0.3;
-  animation: cue-bounce 1.8s var(--ease) infinite;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: var(--white);
+}
+
+/* Three breaths, then still. An animation that never stops stops being a
+   cue and becomes a thing on the page that moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__cue-arrow { animation: cue-bounce 1.9s var(--ease) 3; }
+  .hero__cue-btn:hover .hero__cue-arrow { background: var(--c-green-lt); }
 }
 
 @keyframes cue-bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.25; }
-  50% { transform: translateY(8px); opacity: 0.55; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -4100,4 +4193,155 @@ textarea.input { resize: vertical; min-height: 130px; }
   }
 
   .btn--red:hover::before { opacity: 1; }
+}
+
+/* ==========================================================================
+   The first-visit cue
+   --------------------------------------------------------------------------
+   Bottom-right, above .totop rather than beside it: .totop appears on
+   scroll, and two round-cornered things arriving in the same corner at
+   different times reads as a bug. Clearing it by its own height plus the
+   gap means they stack instead of collide.
+
+   Width is capped in ch, not px, so the three lines break where the words
+   want to and not where a round number says. On a phone it spans the
+   gutters and sits above both corner controls.
+   ========================================================================== */
+
+.fv {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: calc(clamp(1rem, 3vw, 2rem) + 46px + 0.75rem);
+  z-index: 205;
+  width: min(30ch, calc(100vw - 2rem));
+  padding: 1.05rem 2.2rem 1.15rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The one place on the site where a panel wants a brand edge rather than a
+   hairline: it has to read as a message, not as another card. */
+.fv::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 3px;
+  border-radius: 0 99px 99px 0;
+  background: linear-gradient(180deg, var(--c-lime), var(--c-yellow) 55%, var(--c-red));
+}
+
+.fv__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.5rem;
+}
+
+.fv__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-red);
+  flex: none;
+}
+
+.fv__body {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.fv__link {
+  color: var(--c-green-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+.fv__link:hover { color: var(--c-red-text); }
+
+.fv__tip {
+  display: none;
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+/* A shortcut is only news to somebody holding a keyboard. */
+@media (hover: hover) and (pointer: fine) {
+  .fv__tip { display: block; }
+}
+
+.fv__tip kbd {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.05em 0.42em;
+  margin: 0 0.1em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+
+/* 24px minimum target (WCAG 2.5.8), sat in the padding reserved for it on
+   the right so it never lands on a word. */
+.fv__x {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.fv__x:hover { background: var(--c-red-soft); color: var(--c-red-text); }
+.fv__x:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fv { animation: fv-in 0.5s var(--ease) both; }
+  .fv.is-out { animation: fv-out 0.3s var(--ease) both; }
+
+  @keyframes fv-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes fv-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(8px) scale(0.98); }
+  }
+}
+
+/* With motion off the card still has to be able to leave, or dismissing it
+   does nothing until the next render. No animation means no animationend,
+   so it goes straight out. */
+@media (prefers-reduced-motion: reduce) {
+  .fv.is-out { display: none; }
+}
+
+@media (max-width: 560px) {
+  .fv {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: calc(1rem + 46px + 0.75rem);
+  }
 }

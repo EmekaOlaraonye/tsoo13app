@@ -89,6 +89,15 @@ const Hero = () => {
   const contentY = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['0%', '18%']);
   const fade = useTransform(scrollYProgress, [0, 0.85], reduced ? [1, 1] : [1, 0]);
 
+  // The homepage's one in-page address, and the same id the site map and
+  // the 404 point at. Honouring the reader's motion setting here matters
+  // more than usual: this is a jump of most of a screen.
+  const toWhoWeAre = () => {
+    const el = document.getElementById('who-we-are');
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
   return (
     <section className="hero" ref={ref}>
       {/* Colour moments on the white canvas.
@@ -192,14 +201,21 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.div
-          className="hero__cue"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.75 }}
-          aria-hidden="true"
-        >
-          <ChevronDown size={22} className="hero__cue-arrow" />
+        {/* Was a bare chevron at a quarter opacity, bouncing for as long as
+            the page was open: too faint to notice, and still going long
+            after it had been understood. It is now a control. It says
+            where it goes, it goes there when pressed, it breathes three
+            times and then rests, and it fades out with the rest of the
+            hero as soon as the reader has started on their own. */}
+        <motion.div className="hero__cue" style={{ opacity: fade }}>
+          <button
+            type="button"
+            className="hero__cue-btn"
+            onClick={toWhoWeAre}
+          >
+            <span className="hero__cue-label">Who we are</span>
+            <ChevronDown size={18} className="hero__cue-arrow" aria-hidden="true" />
+          </button>
         </motion.div>
 
         <motion.div

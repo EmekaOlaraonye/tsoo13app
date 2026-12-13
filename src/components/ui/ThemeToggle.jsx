@@ -6,16 +6,16 @@ export const THEME_KEY = 'tsoo13-theme';
 /**
  * Light / Dark / System.
  *
- * Light is the default, and it is the absence of a choice: no data-theme
- * attribute at all. Dark and System each write the attribute, and the
- * stylesheet does the rest — the media query fires only for
- * [data-theme='system'].
+ * System is the default, and it is the absence of a choice: nothing in
+ * storage means follow the machine. Light and Dark each write the key, so
+ * what is stored always means "this reader asked for something other than
+ * what their device says".
  *
- * Light rather than System as the default is deliberate. Light is the
- * site's design, a white canvas with brand-colour moments, and a first
- * visit should show it to everybody — including the many people whose phone
- * turns itself dark at sunset without them having asked any website for it.
- * Dark is there for whoever wants it; it is just not assumed.
+ * This was Light for a while, on the argument that light is the site's
+ * design and a first visit should show it to everybody. Setho's call to
+ * change it, and the better one: a reader whose phone has gone dark has
+ * already told somebody what they want, and the site is now worth looking
+ * at in either theme, which it was not when that decision was taken.
  *
  * The same read happens in a blocking script in index.html before the first
  * paint, so a reader who chose dark never gets a white flash on the way in.
@@ -34,15 +34,15 @@ const OPTIONS = [
 const read = () => {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return v === 'dark' || v === 'system' ? v : 'light';
+    return v === 'dark' || v === 'light' ? v : 'system';
   } catch {
-    // Private windows and blocked storage both throw. Light is the right
+    // Private windows and blocked storage both throw. System is the right
     // fallback for the same reason it is the default.
-    return 'light';
+    return 'system';
   }
 };
 
-let current = typeof document === 'undefined' ? 'light' : read();
+let current = typeof document === 'undefined' ? 'system' : read();
 const listeners = new Set();
 
 const apply = (value) => {
@@ -62,7 +62,7 @@ const apply = (value) => {
 const setTheme = (value) => {
   current = value;
   try {
-    if (value === 'light') localStorage.removeItem(THEME_KEY);
+    if (value === 'system') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, value);
   } catch {
     // The choice still holds for this page.
@@ -77,7 +77,7 @@ const subscribe = (l) => {
 };
 
 const ThemeToggle = () => {
-  const theme = useSyncExternalStore(subscribe, () => current, () => 'light');
+  const theme = useSyncExternalStore(subscribe, () => current, () => 'system');
 
   // On System, follow the operating system if it changes while the page is
   // open — otherwise the theme-color meta goes stale at sunset.

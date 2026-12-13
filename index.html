@@ -26,8 +26,11 @@
       (function () {
         try {
           var t = localStorage.getItem('tsoo13-theme');
-          if (t === 'dark' || t === 'system') document.documentElement.setAttribute('data-theme', t);
-          var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          // Nothing stored means System, which is the default. Only an
+          // explicit Light removes the attribute.
+          var r = t === 'light' || t === 'dark' ? t : 'system';
+          if (r !== 'light') document.documentElement.setAttribute('data-theme', r);
+          var dark = r === 'dark' || (r === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           var m = document.querySelector('meta[name="theme-color"]');
           if (m && dark) m.setAttribute('content', '#14150F');
         } catch (e) {}

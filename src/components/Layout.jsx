@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import RipenRail from './ui/RipenRail';
 import ToTop from './ui/ToTop';
+import FirstVisit from './ui/FirstVisit';
 import { titleFor } from '../routeMeta';
 import Ambience from './ui/Ambience';
 import CardTilt from './ui/CardTilt';
@@ -90,6 +91,8 @@ const Layout = () => {
       <Ambience />
       {/* Mounts one delegated pointer listener; renders nothing. */}
       <CardTilt />
+      {/* Renders nothing for anyone who has been here before. */}
+      <FirstVisit />
     </>
   );
 };
