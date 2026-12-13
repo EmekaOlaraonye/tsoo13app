@@ -14,6 +14,7 @@ const pillars = [
     image: '/farm/tunnel-mature.jpg',
     alt: 'Tomato plants growing in bags inside the tunnel',
     color: 'var(--c-lime)',
+    numInk: 'var(--c-lime-ink)',
     soft: 'var(--c-lime-soft)',
   },
   {
@@ -23,6 +24,7 @@ const pillars = [
     image: '/farm/crate-sunlit.jpg',
     alt: 'Crates of bagged tomatoes in the morning sun, ready to go out',
     color: 'var(--c-red)',
+    numInk: 'var(--c-red-deep)',
     soft: 'var(--c-red-soft)',
   },
   {
@@ -32,6 +34,7 @@ const pillars = [
     image: '/farm/tunnels-exterior.jpg',
     alt: 'The greenhouse tunnels at Mookane Village from the track',
     color: 'var(--c-yellow)',
+    numInk: 'var(--c-yellow-ink)',
     soft: 'var(--c-yellow-soft)',
   },
 ];
@@ -50,7 +53,7 @@ const PillarCard = ({ item, index }) => (
     >
       <div className="pillar__media">
         <Photo src={item.image} alt={item.alt} />
-        <span className="pillar__num" style={{ color: item.color }}>{item.n}</span>
+        <span className="pillar__num" style={{ color: item.numInk }}>{item.n}</span>
       </div>
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '0.85rem', padding: '1.5rem 1.7rem 2rem' }}>
         <h3 className="card__title" style={{ fontSize: '1.75rem' }}>{item.title}</h3>
@@ -82,7 +85,7 @@ const WhoWeAre = () => (
           <h2 className="display display--lg who__title" style={{ color: 'var(--c-green-text)' }}>
             Not a farm.<br />
             A young company<br />
-            that <span className="mark" style={{ '--mark': 'var(--c-lime)', color: 'var(--ink)' }}>started</span><br />
+            that <span className="mark" style={{ '--mark': 'var(--c-lime)', color: 'var(--on-light)' }}>started</span><br />
             on one.
           </h2>
         </Reveal>

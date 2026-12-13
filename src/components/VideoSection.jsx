@@ -122,7 +122,7 @@ const VideoSection = () => {
 
             <div className="vid__meta">
               <div>
-                <span className="chip" style={{ '--chip-bg': 'rgba(255,255,255,.9)', '--chip-fg': 'var(--ink)' }}>
+                <span className="chip" style={{ '--chip-bg': 'rgba(255,255,255,.9)', '--chip-fg': 'var(--on-light)' }}>
                   {hasFilm ? VIDEO.runtime : 'Coming soon'}
                 </span>
                 <p className="display display--sm" style={{ marginTop: '0.85rem', color: 'var(--white)' }}>

@@ -106,7 +106,7 @@ const ContactUs = () => {
             </p>
             <h1 className="display display--lg" style={{ color: 'var(--c-red)' }}>
               Get in<br />
-              the <span className="mark" style={{ '--mark': 'var(--c-yellow)', color: 'var(--ink)' }}>loop</span>.
+              the <span className="mark" style={{ '--mark': 'var(--c-yellow)', color: 'var(--on-light)' }}>loop</span>.
             </h1>
             <p className="lede" style={{ marginTop: '1.4rem', maxWidth: '34ch' }}>
               Chef, retailer, distributor, or just someone who cares what ends up on the

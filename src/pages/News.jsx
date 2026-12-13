@@ -157,7 +157,7 @@ const NewsCard = ({ item, index }) => {
             top: '1rem',
             left: '1rem',
             '--chip-bg': 'rgba(255,255,255,.92)',
-            '--chip-fg': 'var(--ink)',
+            '--chip-fg': 'var(--on-light)',
           }}
         >
           {item.category}
@@ -212,7 +212,7 @@ const InterviewCard = () => (
             top: '1rem',
             left: '1rem',
             '--chip-bg': 'rgba(255,255,255,.92)',
-            '--chip-fg': 'var(--ink)',
+            '--chip-fg': 'var(--on-light)',
           }}
         >
           Interviews

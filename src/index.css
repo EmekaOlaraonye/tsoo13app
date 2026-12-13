@@ -38,6 +38,12 @@
   /* Dark grounds that belong to a photograph, not to the page: the video
      section, the gallery frames, the lightbox. Pinned, never themed. */
   --scrim: #14150F;
+  /* --scrim's opposite number. A pill floating on a photograph is light in
+     BOTH themes, because a photograph has no dark mode, so the word on it
+     has to be dark in both. --ink flips and cannot do this job: every pill
+     that used it turned white-on-white the moment dark mode was switched
+     on. Pinned, never themed. */
+  --on-light: #14150F;
   /* Green is readable on white and invisible on near-black, and it is a
      ground as often as it is a word, so the word gets its own token. */
   --c-green-text: var(--c-green);
@@ -483,6 +489,107 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   z-index: -1;
 }
 
+/* ==========================================================================
+   Dark: the pieces that need a different shape, not a different value
+   --------------------------------------------------------------------------
+   Everything above this point themes by swapping a token. These three do
+   not, because on a dark ground the right answer is a different drawing.
+   Stated twice, once per dark selector, which is the price of supporting
+   an explicit choice and a system one in pure CSS.
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  /* The soft blobs. On white these are pale discs whose edge you cannot
+     see, because the disc and the page are both pale. On near-black the
+     same disc has a hard visible rim and reads as a stain on the wall —
+     and a warm colour at that strength over a near-black ground is, by
+     arithmetic, brown. Dark draws each one as a glow that falls off to
+     nothing instead: no rim to see, and the colour only has to survive at
+     the centre. */
+  .blob--soft-red {
+    background: radial-gradient(circle, rgba(228, 105, 31, 0.14) 0%, rgba(228, 105, 31, 0) 70%);
+  }
+  .blob--soft-yellow {
+    background: radial-gradient(circle, rgba(253, 183, 27, 0.12) 0%, rgba(253, 183, 27, 0) 70%);
+  }
+  .blob--soft-lime {
+    background: radial-gradient(circle, rgba(190, 195, 49, 0.12) 0%, rgba(190, 195, 49, 0) 70%);
+  }
+  .blob--soft-green {
+    background: radial-gradient(circle, rgba(78, 154, 99, 0.14) 0%, rgba(78, 154, 99, 0) 70%);
+  }
+
+  /* The footer keeps the brand green — it is a ground carrying white text
+     and grounds do not theme — but the light value is 13x the luminance of
+     the dark page, which lands as a lit slab under a black room. This is
+     the same green taken down to a 5.7x step. Every word on it gains
+     contrast in the process: white goes 7.29:1 -> 11.58:1. */
+  .foot {
+    background: #1C4028;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    /* The soft blobs. On white these are pale discs whose edge you cannot
+       see, because the disc and the page are both pale. On near-black the
+       same disc has a hard visible rim and reads as a stain on the wall —
+       and a warm colour at that strength over a near-black ground is, by
+       arithmetic, brown. Dark draws each one as a glow that falls off to
+       nothing instead: no rim to see, and the colour only has to survive at
+       the centre. */
+    .blob--soft-red {
+      background: radial-gradient(circle, rgba(228, 105, 31, 0.14) 0%, rgba(228, 105, 31, 0) 70%);
+    }
+    .blob--soft-yellow {
+      background: radial-gradient(circle, rgba(253, 183, 27, 0.12) 0%, rgba(253, 183, 27, 0) 70%);
+    }
+    .blob--soft-lime {
+      background: radial-gradient(circle, rgba(190, 195, 49, 0.12) 0%, rgba(190, 195, 49, 0) 70%);
+    }
+    .blob--soft-green {
+      background: radial-gradient(circle, rgba(78, 154, 99, 0.14) 0%, rgba(78, 154, 99, 0) 70%);
+    }
+
+    /* The footer keeps the brand green — it is a ground carrying white text
+       and grounds do not theme — but the light value is 13x the luminance of
+       the dark page, which lands as a lit slab under a black room. This is
+       the same green taken down to a 5.7x step. Every word on it gains
+       contrast in the process: white goes 7.29:1 -> 11.58:1. */
+    .foot {
+      background: #1C4028;
+    }
+  }
+}
+
+/* The hero lockup, dark. See Hero.jsx: only the handwriting differs, and
+   `content` means the browser fetches one file, not both. */
+:root[data-theme='dark'] .hero__logo { content: var(--logo-dark); }
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .hero__logo { content: var(--logo-dark); }
+}
+
+/* In light the bar is a highlighter stroke across the lower half of the
+   word, and the word is dark: readable where a glyph crosses the bar and
+   readable where it crosses the white page. On the dark ground neither
+   colour survives that split — a dark word vanishes above the bar, a light
+   word sits at 1.9:1 on lime. So dark stops drawing a stroke and fills the
+   whole word instead. Same colour, same idea, used as a block. */
+:root[data-theme='dark'] .mark::before {
+  inset: -0.08em -0.04em;
+  height: auto;
+  border-radius: 0.18em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .mark::before {
+    inset: -0.08em -0.04em;
+    height: auto;
+    border-radius: 0.18em;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Decorative colour circles + organic shapes
    -------------------------------------------------------------------------- */
@@ -661,7 +768,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .chip--float {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  color: var(--ink);
+  color: var(--on-light);
   box-shadow: var(--shadow-sm);
 }
 
@@ -794,7 +901,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   place-items: center;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(6px);
-  color: var(--ink);
+  color: var(--on-light);
   transition: background-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
 }
 
@@ -831,7 +938,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   padding: 0.7rem 1.1rem;
   border-radius: var(--r-sm);
   background: var(--ink);
-  color: var(--white);
+  /* --ink and --bg flip together, so this pair holds in either theme.
+     Against --white it did not: in dark the ground went near-white too. */
+  color: var(--bg);
   font-weight: 700;
   font-size: 0.9rem;
   transition: top 0.25s var(--ease);
@@ -1540,8 +1649,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-weight: 400;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  color: var(--c-red);
-  background: rgba(255, 255, 255, 0.93);
+  color: var(--c-red-deep);
+  /* Opaque, not 0.93: a bright photograph showing through dropped the
+     word from 5.20:1 to 4.44:1, just under AA. */
+  background: var(--white);
   padding: 0.18rem 0.55rem;
   border-radius: 99px;
 }
@@ -1672,7 +1783,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-weight: 400;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
-  background: rgba(255, 255, 255, 0.93);
+  color: var(--c-red-deep);
+  /* Opaque, not 0.93: a bright photograph showing through dropped the
+     word from 5.20:1 to 4.44:1, just under AA. */
+  background: var(--white);
   padding: 0.18rem 0.55rem;
   border-radius: 99px;
 }
@@ -2467,7 +2581,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .ig {
   position: relative;
-  background: linear-gradient(180deg, var(--white) 0%, var(--c-lime-soft) 40%, var(--c-yellow-soft) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--c-lime-soft) 40%, var(--c-yellow-soft) 100%);
 }
 
 .ig__grid {
@@ -2942,7 +3056,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   margin-left: 0.5rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
+  color: var(--on-light);
   flex: none;
 }
 
@@ -3934,30 +4048,31 @@ textarea.input { resize: vertical; min-height: 130px; }
    actually see the background of is the text block at the bottom, so that
    is where the colour has to be.
 
-   16% over the surface. Dark text on that is still far above AA in both
-   themes, and the flat --surface declared above is the fallback for any
-   browser without color-mix. */
+   The strength is --wash and the thing it mixes into is --wash-base,
+   because the right answer is not the same number in the two themes: see
+   the token for why. Text on either result is far above AA, and the flat
+   --surface below is the fallback for any browser without color-mix. */
 .card {
   background: var(--surface);
   background:
     linear-gradient(
       184deg,
       var(--surface) 34%,
-      color-mix(in srgb, var(--card-accent, var(--c-red)) 16%, var(--surface)) 100%
+      color-mix(in srgb, var(--card-accent, var(--c-red)) var(--wash), var(--wash-base)) 100%
     );
 }
 
 /* ---- Section grounds: the field into the sun --------------------------- */
 .section--paper {
   background: var(--paper);
-  background: linear-gradient(176deg, var(--c-lime-soft) 0%, var(--paper) 44%, var(--c-yellow-soft) 100%);
+  background: linear-gradient(176deg, var(--ground-head) 0%, var(--paper) 44%, var(--ground-foot) 100%);
 }
 
 /* The hero warms towards the bottom, so the page starts white at the top
    of the window and has colour in it by the time you reach the chips. */
 .hero {
   background: var(--bg);
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 38%, var(--c-yellow-soft) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 38%, var(--ground-foot) 100%);
 }
 
 /* ---- The button's ring -------------------------------------------------

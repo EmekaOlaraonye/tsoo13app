@@ -261,7 +261,7 @@ const TheJourney = ({ standalone = false }) => {
     <section
       id="journey"
       className={`section ${standalone ? 'section--top' : ''}`}
-      style={{ background: 'radial-gradient(120% 70% at 15% 0%, var(--c-yellow-soft) 0%, var(--white) 55%)' }}
+      style={{ background: 'radial-gradient(120% 70% at 15% 0%, var(--c-yellow-soft) 0%, var(--bg) 55%)' }}
     >
       <Blob color="soft-lime" size={430} top={-150} right="-12%" />
       <Blob color="soft-red" size={300} bottom="12%" left="-10%" />

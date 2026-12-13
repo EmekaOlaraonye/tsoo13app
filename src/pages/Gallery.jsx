@@ -313,7 +313,7 @@ const Gallery = () => {
 
   return (
     <>
-    <section className="section section--top" style={{ background: 'radial-gradient(90% 60% at 85% 0%, var(--c-red-soft) 0%, var(--white) 60%)' }}>
+    <section className="section section--top" style={{ background: 'radial-gradient(90% 60% at 85% 0%, var(--c-red-soft) 0%, var(--bg) 60%)' }}>
       <Blob color="yellow" size={18} top="18%" right="9%" />
       <Blob color="soft-lime" size={320} bottom="2%" right="-10%" />
 

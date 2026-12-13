@@ -4,6 +4,13 @@ import { ChevronDown, Check } from './ui/Icons';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 import logo from '../assets/13logotx-cropped.webp';
+/* The lockup's handwriting is painted into the image in the brand's dark
+   olive, which is 2.45:1 on the dark ground — the one line of the logo
+   nobody could read once dark mode went in. This variant lightens only
+   those strokes, below the "...13", and leaves every other pixel alone.
+   It is swapped in by CSS `content:`, so a browser only ever fetches the
+   one its theme is using. */
+import logoDark from '../assets/13logotx-cropped-dark.webp';
 import Photo from './ui/Photo';
 
 const taglines = [
@@ -109,6 +116,7 @@ const Hero = () => {
               src={logo}
               alt="TSOO...13"
               className="hero__logo"
+              style={{ '--logo-dark': `url(${logoDark})` }}
               initial={{ opacity: 0, scale: 0.92, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1, ease }}
