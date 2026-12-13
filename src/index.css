@@ -4360,3 +4360,100 @@ textarea.input { resize: vertical; min-height: 130px; }
     bottom: calc(1rem + 46px + 0.75rem);
   }
 }
+
+/* ==========================================================================
+   Inline tips
+   --------------------------------------------------------------------------
+   A hint that sits beside what it describes, rather than over it. The
+   first-visit card earns a corner because there is one of it, once; one
+   per page floating would nag, and would stack with the to-top button and
+   the sound control.
+
+   So this is quiet: no card, no shadow, no fill heavy enough to compete
+   with a real panel. A coloured dot, a rule down the left in the section's
+   own accent, and type one step down from the body. It should read as the
+   page talking, not as a notification.
+   ========================================================================== */
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 62ch;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0.6rem 0.5rem 0.6rem 0.85rem;
+  border-left: 2px solid var(--tip-accent, var(--c-green-lt));
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: color-mix(in srgb, var(--tip-accent, var(--c-green-lt)) 7%, transparent);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* A tip whose whole content is a keyboard instruction has nothing to say
+   to a thumb, so it does not appear at all. By media query, not by
+   guessing at the device from a user-agent string. */
+.tip--keys { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tip--keys { display: flex; }
+}
+
+/* The same test for the keyboard half of a tip that has other things to
+   say as well. */
+.tip__keys { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tip__keys { display: inline; }
+}
+
+.tip__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.48em;
+  border-radius: 50%;
+  background: var(--tip-accent, var(--c-green-lt));
+}
+
+.tip__text strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tip kbd {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* 24px is the WCAG 2.5.8 floor and this is 26px, in the padding kept clear
+   for it so it never lands on a word. */
+.tip__x {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -0.1em;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.tip__x:hover {
+  background: color-mix(in srgb, var(--tip-accent, var(--c-green-lt)) 22%, transparent);
+  color: var(--ink);
+}
+
+.tip__x:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 2px; }

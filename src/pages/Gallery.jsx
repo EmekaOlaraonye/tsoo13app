@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import Reveal from '../components/ui/Reveal';
 import SectionHead from '../components/ui/SectionHead';
+import Tip from '../components/ui/Tip';
 import { Blob } from '../components/ui/Blobs';
 import Band from '../components/ui/Band';
 import Photo from '../components/ui/Photo';
@@ -334,6 +335,14 @@ const Gallery = () => {
         <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
           <Montage />
         </div>
+
+        {/* The lede already says a frame opens. What it cannot say is that
+            the viewer is keyboard-complete once it is open, which is the
+            fastest way through ninety photographs by a distance. */}
+        <Tip id="gallery-keys" accent="var(--c-red)" keysOnly>
+          With a photo open: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move through them,{' '}
+          <kbd>Esc</kbd> to close.
+        </Tip>
 
         <div className="mosaic" style={{ marginTop: 'clamp(2.5rem, 5vw, 4rem)' }}>
           {frames.map((frame, i) => (

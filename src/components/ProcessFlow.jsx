@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import Reveal from './ui/Reveal';
 import Photo from './ui/Photo';
 import { ChevronDown } from './ui/Icons';
+import Tip, { Keys } from './ui/Tip';
 
 /**
  * The short version of the journey — how one tomato actually gets from the
@@ -97,6 +98,13 @@ const ProcessFlow = () => {
           How one tomato<br />gets to you.
         </h2>
       </Reveal>
+
+      {/* The track is a scroll region with snap points as well as a pair
+          of arrows, and nothing on screen says so. */}
+      <Tip id="flow-scroll" accent="var(--c-red)">
+        The row scrolls — drag it, or use the arrows.
+        <Keys> With it focused, the arrow keys move it too.</Keys>
+      </Tip>
 
       <div className="flow__head">
         {/* Ripens green to red as you move down the line, which is what the

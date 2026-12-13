@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Reveal from './ui/Reveal';
 import SectionHead from './ui/SectionHead';
+import Tip from './ui/Tip';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 import { ChevronDown } from './ui/Icons';
@@ -289,6 +290,12 @@ const TheJourney = ({ standalone = false }) => {
           title={<>How we got <span className="t-red">from there</span> to here.</>}
           lede="Five stops, from one plot of open soil to the houses standing again — by way of the afternoon it all came down."
         />
+
+        {/* Each stop has a chapter folded into it. The chevron is there,
+            but it is small and it is five stops down a long page. */}
+        <Tip id="journey-chapters" accent="var(--c-lime)">
+          Every stop opens — <strong>Read the chapter</strong> has the rest of it.
+        </Tip>
 
         <div className="tl" ref={railRef}>
           <div className="tl__rail" aria-hidden="true">
