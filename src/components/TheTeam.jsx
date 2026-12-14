@@ -1,6 +1,7 @@
 import Reveal from './ui/Reveal';
 import SectionHead from './ui/SectionHead';
 import Photo from './ui/Photo';
+import NextUp from './ui/NextUp';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 
@@ -309,6 +310,13 @@ const TheTeam = () => (
             </Reveal>
           ))}
         </div>
+
+        <NextUp
+          to="/journey"
+          label="The Journey"
+          accent="var(--c-lime)"
+          line="These are the people. This is what they built, in five stops."
+        />
       </div>
     </section>
   </>

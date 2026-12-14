@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import Reveal from '../components/ui/Reveal';
 import SectionHead from '../components/ui/SectionHead';
 import OpenDay from '../components/OpenDay';
+import NextUp from '../components/ui/NextUp';
 import { Blob } from '../components/ui/Blobs';
 import { Tomato } from '../components/ui/Tomato';
 import Band from '../components/ui/Band';
@@ -311,6 +312,13 @@ const News = () => {
         <div style={{ marginTop: 'clamp(3.5rem, 7vw, 6rem)' }}>
           <OpenDay />
         </div>
+
+        <NextUp
+          to="/follow"
+          label="Follow Us"
+          accent="var(--c-yellow)"
+          line="That is what has happened. The feed is where it carries on."
+        />
       </div>
     </section>
   );

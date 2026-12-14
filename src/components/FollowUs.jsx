@@ -1,4 +1,5 @@
 import Reveal from './ui/Reveal';
+import NextUp from './ui/NextUp';
 import { Blob } from './ui/Blobs';
 import { Instagram, Facebook, WhatsApp, Arrow } from './ui/Icons';
 import {
@@ -141,6 +142,13 @@ const FollowUs = ({ standalone = false }) => (
           #AskFor13 &nbsp;·&nbsp; #FreshFrom13 &nbsp;·&nbsp; #PushaBW
         </p>
       </Reveal>
+
+      <NextUp
+        to="/contact-us"
+        label="Get in touch"
+        accent="var(--c-red)"
+        line="Seen enough? The number on the bag belongs to people who answer it."
+      />
     </div>
   </section>
 );
