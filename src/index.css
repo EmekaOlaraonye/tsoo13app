@@ -53,6 +53,27 @@
   --c-red-text: var(--c-red-deep);
   --c-yellow-text: var(--c-yellow-ink);
   --c-lime-text: var(--c-lime-ink);
+
+  /* ---- The washes -------------------------------------------------------
+     --wash is how much of a card's accent gets mixed in, --wash-base is
+     what it mixes into, and neither can be one number across both themes.
+
+     On white, 16% of a saturated colour is a tint. On near-black it is
+     mud: 16% of the orange into #1F221A computes to #3F2D1B, whose red
+     channel is 36 above its blue — brown, arithmetically, not "warm".
+     Dark therefore mixes far less of it, 7%, and mixes it into a ground
+     lifted off the page colour rather than into the page colour itself,
+     so the card still separates from what is behind it.
+
+     --ground-head and --ground-foot are the top and bottom of the section
+     grounds. Light can use the soft brand tints as they are. Dark cannot:
+     the same tints are near-white. It uses a few percent of the same two
+     hues instead, which is enough to colour a large area and not enough to
+     read as a panel. */
+  --wash: 16%;
+  --wash-base: var(--surface);
+  --ground-head: var(--c-lime-soft);
+  --ground-foot: var(--c-yellow-soft);
   /* The sticky bar's frosted panel. Hard-coded white before, which is the
      one surface a reader sees on every page of the site, so it was also the
      most visible thing to miss. */
@@ -174,6 +195,12 @@
   --c-yellow-text: var(--c-yellow);
   --c-lime-text: var(--c-lime);
 
+  /* See the light block for why these are not the light numbers. */
+  --wash: 7%;
+  --wash-base: #262A20;
+  --ground-head: rgba(190, 195, 49, 0.04);
+  --ground-foot: rgba(253, 183, 27, 0.045);
+
   /* The platforms' own lighter brand values. The -ink ones are darkened to
      carry on white and do the opposite of what is needed here. */
   --brand-instagram-ink: #F77BB0;
@@ -224,6 +251,12 @@
     --c-red-text: var(--c-red);
     --c-yellow-text: var(--c-yellow);
     --c-lime-text: var(--c-lime);
+
+    /* See the light block for why these are not the light numbers. */
+    --wash: 7%;
+    --wash-base: #262A20;
+    --ground-head: rgba(190, 195, 49, 0.04);
+    --ground-foot: rgba(253, 183, 27, 0.045);
 
     /* The platforms' own lighter brand values. The -ink ones are darkened to
        carry on white and do the opposite of what is needed here. */
