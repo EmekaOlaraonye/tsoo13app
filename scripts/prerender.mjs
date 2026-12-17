@@ -42,6 +42,7 @@ const ORIGIN = (process.argv[2] || 'https://13way-app.vercel.app').replace(/\/$/
 const DIST = 'dist';
 
 const { ROUTE_META } = await import('../src/routeMeta.js');
+const { PLACE } = await import('../src/siteConfig.js');
 
 const shellPath = path.join(DIST, 'index.html');
 if (!fs.existsSync(shellPath)) {
@@ -58,12 +59,19 @@ const esc = (s) =>
  * website. Everything here is already stated on the site: the name, the
  * village, the two numbers, the sales address, the two accounts.
  *
- * No street address, no opening hours and no coordinates. Nobody has given
- * me those, and a guessed address on a map is worse than no address at all.
+ * LocalBusiness rather than Organization, because that is the type a search
+ * engine will consider for a map pin; it extends Organization, so every
+ * field below still means what it meant before. There is no `Farm` type in
+ * schema.org, and the guidance is to use the nearest subtype you can stand
+ * behind rather than invent one.
+ *
+ * Still no street address: the place, the hours and the coordinates all come
+ * from src/siteConfig.js, where the reasoning and the one assumption in them
+ * are written down. The pin lands on the village, not on the gate.
  */
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
   '@id': `${ORIGIN}/#organization`,
   name: 'TSOO...13',
   alternateName: 'Tsoo 13',
@@ -74,7 +82,25 @@ const jsonLd = {
   image: `${ORIGIN}/share-card.jpg`,
   email: 'sales@tsoo13.co.bw',
   telephone: ['+26772706511', '+26778312782'],
-  address: { '@type': 'PostalAddress', addressLocality: 'Mookane Village', addressCountry: 'BW' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: PLACE.locality,
+    addressRegion: PLACE.region,
+    addressCountry: PLACE.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: PLACE.latitude,
+    longitude: PLACE.longitude,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: PLACE.days,
+      opens: PLACE.opens,
+      closes: PLACE.closes,
+    },
+  ],
   sameAs: [
     'https://www.instagram.com/_13way_/',
     'https://www.facebook.com/share/1BjkxxYZkf/?mibextid=wwXIfr',

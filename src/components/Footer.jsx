@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Mail, Phone, Arrow } from './ui/Icons';
-import { INSTAGRAM_URL, INSTAGRAM_HANDLE, FACEBOOK_URL, FACEBOOK_HANDLE, SALES_EMAIL, PHONE_NUMBERS } from '../siteConfig';
+import { Instagram, Facebook, Mail, Phone, Pin, Clock, Arrow } from './ui/Icons';
+import { INSTAGRAM_URL, INSTAGRAM_HANDLE, FACEBOOK_URL, FACEBOOK_HANDLE, SALES_EMAIL, PHONE_NUMBERS, PLACE } from '../siteConfig';
 import askFor13Badge from '../assets/askfor13.webp';
 
 const columns = [
@@ -47,10 +47,11 @@ const Footer = () => (
           </div>
         </div>
 
-        <nav aria-label="Contact details" style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
           <p className="eyebrow" style={{ '--eyebrow-dot': 'var(--c-yellow)', color: 'rgba(255,255,255,.76)', marginBottom: '0.3rem' }}>
             Get in touch
           </p>
+          <nav aria-label="Contact details" style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
           <a href={`mailto:${SALES_EMAIL}`} className="foot__link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
             <Mail size={14} /> {SALES_EMAIL}
           </a>
@@ -64,7 +65,15 @@ const Footer = () => (
               <Phone size={14} /> {number}
             </a>
           ))}
-        </nav>
+          </nav>
+          {/* Where and when. The hours are also in the structured data the
+              prerender writes, from the same constant, because Google
+              distrusts opening hours it cannot find on the page itself. */}
+          <address className="foot__meta">
+            <span><Pin size={14} /> {PLACE.locality}, Botswana</span>
+            <span><Clock size={14} /> Open {PLACE.hoursLabel}</span>
+          </address>
+        </div>
 
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title} style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
@@ -117,7 +126,7 @@ const Footer = () => (
           color: 'rgba(255,255,255,.76)',
         }}
       >
-        <p>&copy; {new Date().getFullYear()} TSOO...13 &middot; Mookane Village, Botswana</p>
+        <p>&copy; {new Date().getFullYear()} TSOO...13</p>
         <p>Home grown. Hand picked. Always reliable.</p>
       </div>
     </div>

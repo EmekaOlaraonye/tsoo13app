@@ -21,6 +21,41 @@ export const SALES_EMAIL = 'sales@tsoo13.co.bw';
 export const PHONE_NUMBERS = ['+267 72706511', '+267 78312782'];
 
 /**
+ * Where the farm is, and when it is open. Read by the footer and by the
+ * structured data the prerender writes, so the words a reader sees and the
+ * machine-readable version cannot drift apart — Google treats structured
+ * data that contradicts the visible page as a reason to distrust both.
+ *
+ * The address stops at the village on purpose. Setho asked for the pin to
+ * point at Mookane rather than at a gate, and a street address nobody has
+ * given me would be a guess printed on a map.
+ *
+ * The coordinates are Mookane village's own, not the farm's. Three
+ * independent sources agree on them, and they check out against the
+ * separate statement that Mookane lies 150km north-east of Gaborone — a
+ * fourth source put the village 220km further north, which that distance
+ * rules out. They drop the pin in the right village, which is what was
+ * asked for; they do not claim to find the gate.
+ *
+ * THE DAYS ARE AN ASSUMPTION. Setho gave the hours, 8am to 6pm, and not
+ * the days. Monday to Saturday is my guess at a farm's week. If they are
+ * closed Saturdays, or open Sundays, change `days` and `hoursLabel` here
+ * and nowhere else. Somebody driving 150km to a shut gate is the cost of
+ * getting this wrong, so it is worth a minute to confirm.
+ */
+export const PLACE = {
+  locality: 'Mookane Village',
+  region: 'Central District',
+  country: 'BW',
+  latitude: -23.6875,
+  longitude: 26.6614,
+  opens: '08:00',
+  closes: '18:00',
+  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  hoursLabel: 'Mon–Sat, 8am–6pm',
+};
+
+/**
  * The film section.
  *
  * This is our own footage now — cut from the farm clips into one 49-second

@@ -2804,6 +2804,25 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   inset: -5px 0;
 }
 
+/* Where and when, in the footer. Not links, so they carry the foot's own
+   0.82 white rather than the link's 0.78 — a shade brighter than something
+   you can click, which is the right way round. <address> is italic by
+   default in every browser and this is an address, not an aside. */
+.foot__meta {
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.foot__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 /* --------------------------------------------------------------------------
    Forms
    -------------------------------------------------------------------------- */
