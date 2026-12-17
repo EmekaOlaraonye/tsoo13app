@@ -6,6 +6,7 @@ import Footer from './Footer';
 import RipenRail from './ui/RipenRail';
 import ToTop from './ui/ToTop';
 import FirstVisit from './ui/FirstVisit';
+import TabBar from './ui/TabBar';
 import { titleFor } from '../routeMeta';
 import Ambience from './ui/Ambience';
 import CardTilt from './ui/CardTilt';
@@ -86,6 +87,9 @@ const Layout = () => {
         </Suspense>
       </motion.main>
       <Footer />
+      {/* The phone's navigation. Renders nothing above 920px, where the
+          bar across the top is already doing this job. */}
+      <TabBar />
       <ToTop />
       {/* Renders nothing until siteConfig.AMBIENCE.src points at a file. */}
       <Ambience />

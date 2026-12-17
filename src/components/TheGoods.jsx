@@ -109,13 +109,18 @@ const TheGoods = ({ standalone = false }) => (
         lede="One tomato, grown and packed at Mookane. Home grown, hand picked, always reliable — that is the whole of what the 13 on the bag means."
       />
 
+      {/* 21:9 is a ratio for a wide screen. On a phone it made a 150px
+          letterbox and three lines of display type were cut off inside it —
+          the ratio goes away below 720px and the words set the height.
+          Class rather than inline, because a media query cannot reach an
+          inline style. */}
       <Reveal
         variant="scale"
+        className="goods__banner"
         style={{
           position: 'relative',
           borderRadius: 'var(--r-xl)',
           overflow: 'hidden',
-          aspectRatio: '21 / 9',
           marginBottom: 'clamp(2.5rem, 5vw, 4rem)',
           boxShadow: 'var(--shadow-lg)',
         }}
@@ -128,7 +133,12 @@ const TheGoods = ({ standalone = false }) => (
           sizes="(max-width: 1240px) 100vw, 1150px"
           src="/farm/rows-wide.jpg"
           alt="Row on row of tomato plants under cover at Mookane"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          /* Absolute, not in-flow: once the ratio goes away on a phone the
+             box's height comes from min-height, and a percentage height on
+             an in-flow child has nothing to resolve against — the photo
+             collapsed to its own ratio and the overlay carried on down
+             over white. */
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <span
           aria-hidden="true"

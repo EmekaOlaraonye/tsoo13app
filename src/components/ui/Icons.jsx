@@ -85,6 +85,54 @@ export const Clock = ({ size = 18, ...rest }) => (
   </svg>
 );
 
+/* --------------------------------------------------------------------------
+   The phone tab bar. Drawn on the same 24px grid at the same 1.9 stroke as
+   everything above, so a tab icon and a footer icon look like one hand drew
+   them. Stroke rather than filled: the bar marks the active tab with colour
+   and a tinted pill, and a filled icon on top of that is one signal too many.
+   -------------------------------------------------------------------------- */
+
+export const Home = ({ size = 18, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M3.4 10.3 12 3.5l8.6 6.8" />
+    <path d="M5.8 9v10.3a1.2 1.2 0 0 0 1.2 1.2h10a1.2 1.2 0 0 0 1.2-1.2V9" />
+  </svg>
+);
+
+/* A sprout, not a leaf: this is the Growing page, and the thing it is about
+   is a plant getting bigger rather than a plant existing. */
+export const Sprout = ({ size = 18, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M12 20.6v-7.2" />
+    <path d="M12 13.4c0-3.4 2.8-6.1 6.2-6.1 0 3.4-2.8 6.1-6.2 6.1Z" />
+    <path d="M12 16.4c-2.9 0-5.2-2.3-5.2-5.1 2.9 0 5.2 2.3 5.2 5.1Z" />
+  </svg>
+);
+
+export const Bag = ({ size = 18, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M5.6 8h12.8l-1 11.3a1.5 1.5 0 0 1-1.5 1.3H8.1a1.5 1.5 0 0 1-1.5-1.3Z" />
+    <path d="M9.2 8V6.3a2.8 2.8 0 0 1 5.6 0V8" />
+  </svg>
+);
+
+export const Chat = ({ size = 18, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <path d="M20.4 11.4c0 3.9-3.7 7.1-8.3 7.1a9.7 9.7 0 0 1-2.3-.3l-5.2 1.7 1.3-3.9a6.7 6.7 0 0 1-2.3-4.6c0-3.9 3.7-7.1 8.5-7.1s8.3 3.2 8.3 7.1Z" />
+  </svg>
+);
+
+/* "More" as everything-else rather than as an overflow menu: four panes,
+   because what is behind it is six more pages and not a list of actions. */
+export const Grid = ({ size = 18, ...rest }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+    <rect x="3.7" y="3.7" width="7" height="7" rx="2.2" />
+    <rect x="13.3" y="3.7" width="7" height="7" rx="2.2" />
+    <rect x="3.7" y="13.3" width="7" height="7" rx="2.2" />
+    <rect x="13.3" y="13.3" width="7" height="7" rx="2.2" />
+  </svg>
+);
+
 export const Star = ({ size = 18, ...rest }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...rest}>
     <path d="m12 3 2.7 5.6 6.1.85-4.4 4.3 1.05 6.1L12 17l-5.45 2.85L7.6 13.75 3.2 9.45l6.1-.85L12 3Z" />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Arrow } from './ui/Icons';
@@ -29,12 +29,6 @@ const links = [
  */
 const DESCRIPTIONS = Object.fromEntries(PAGES.map((p) => [p.to, p.desc]));
 
-const sheetLinks = [
-  ...links,
-  { label: 'Follow Us', to: '/follow', dot: 'var(--c-yellow)' },
-  { label: 'Contact Us', to: '/contact-us', dot: 'var(--c-red)' },
-];
-
 /**
  * The top-left wordmark. The homepage gets the "...13" mark since the full
  * hero logo is already below it; every other page gets the small sun icon
@@ -49,9 +43,6 @@ export const Wordmark = ({ isHome = false }) =>
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const sheetRef = useRef(null);
-  const burgerRef = useRef(null);
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 
@@ -93,32 +84,9 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // The sheet closes on link click; this just makes sure the page never stays locked.
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  // A sheet link can still hold focus the instant it closes (link click, Escape).
-  // aria-hidden on an element with focus inside it is invalid, so hand focus
-  // back to the button that controls the sheet.
-  useEffect(() => {
-    if (open) return;
-    if (sheetRef.current?.contains(document.activeElement)) {
-      burgerRef.current?.focus();
-    }
-  }, [open]);
-
   return (
     <>
-      <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
+      <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
         <div className="nav__inner">
           {/* On an inner page the mark is the only way back, and nothing
               says so — it reads as decoration in the corner. Away from home it
@@ -152,8 +120,10 @@ const Navbar = () => {
             ))}
           </nav>
 
-          {/* Both hidden on a phone, where they move into the menu sheet —
-              more controls beside the burger is not a trade worth making. */}
+          {/* Search shows on a phone too, now that the burger is gone and
+              the top bar is otherwise just the wordmark. It is the one action
+              that belongs in a title bar rather than in the tab bar below.
+              The theme control stays desktop-only; it lives in More. */}
           <SearchDialog />
           <div className="nav__theme"><ThemeToggle /></div>
 
@@ -168,16 +138,6 @@ const Navbar = () => {
               ? 'You’re here'
               : <>Get in touch <Arrow size={15} /></>}
           </Link>
-
-          <button
-            ref={burgerRef}
-            className={`nav__burger ${open ? 'is-open' : ''}`}
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            <span /><span /><span />
-          </button>
         </div>
 
         {/* aria-hidden: it repeats, in other words, where the link already
@@ -198,48 +158,6 @@ const Navbar = () => {
         )}
       </header>
 
-      {/* Always mounted; visibility and pointer-events are class-driven. */}
-      <div ref={sheetRef} className={`sheet ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <span className="blob blob--soft-lime" style={{ width: 300, height: 300, top: -90, right: -80 }} />
-        <span className="blob blob--soft-red" style={{ width: 220, height: 220, bottom: -70, left: -60 }} />
-
-        {sheetLinks.map((link, i) => (
-          <div className="sheet__item" key={link.to} style={{ '--i': i }}>
-            <NavLink
-              to={link.to}
-              className={({ isActive }) => `sheet__link ${isActive ? 'is-active' : ''}`}
-              style={{ '--dot': link.dot }}
-              onClick={() => setOpen(false)}
-              tabIndex={open ? 0 : -1}
-            >
-              <i /> {link.label}
-            </NavLink>
-          </div>
-        ))}
-
-        <div
-          className="sheet__item"
-          style={{ '--i': sheetLinks.length, marginTop: '1.75rem' }}
-          onClick={() => setOpen(false)}
-          role="presentation"
-        >
-          <SearchDialog />
-        </div>
-
-        <div
-          className="sheet__item sheet__theme"
-          style={{ '--i': sheetLinks.length + 1, marginTop: '0.75rem' }}
-        >
-          <ThemeToggle />
-        </div>
-
-        <p
-          className="eyebrow sheet__item"
-          style={{ '--eyebrow-dot': 'var(--c-yellow)', '--i': sheetLinks.length + 2, marginTop: '1.5rem' }}
-        >
-          #AskFor13
-        </p>
-      </div>
     </>
   );
 };

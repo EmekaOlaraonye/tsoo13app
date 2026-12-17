@@ -1016,8 +1016,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    page never shows it at all. */
 .totop {
   position: fixed;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
+  right: var(--float-b);
+  bottom: calc(var(--float-b) + var(--tabbar-h));
   z-index: 200;
   width: 46px;
   height: 46px;
@@ -2055,47 +2055,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav__cta { display: none; flex: none; white-space: nowrap; }
 @media (min-width: 920px) { .nav__cta { display: inline-flex; padding: 0.6rem 1.3rem; font-size: 0.85rem; } }
 
-.nav__burger {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border-radius: 50%;
-  /* Flex column, not grid: grid stretched the three bars across the whole
-     circle instead of stacking them into a compact icon. */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.25s var(--ease);
-}
-
-.nav__burger:hover { border-color: var(--line-strong); }
-.nav__burger:active { transform: scale(0.93); }
-
-/* Open state flips to the brand red so the control reads as "on" */
-.nav__burger.is-open { background: var(--c-red); border-color: var(--c-red); }
-.nav__burger.is-open span { background: var(--white); }
-/* The open burger is a red pill in both themes, so white bars stay
-   correct on it — this is literal white, not a surface. */
-
-@media (min-width: 920px) { .nav__burger { display: none; } }
-
-.nav__burger span {
-  display: block;
-  width: 17px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: transform 0.35s var(--ease), opacity 0.2s, background-color 0.35s var(--ease);
-}
-
-.nav__burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav__burger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
-.nav__burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .nav__progress {
   position: absolute;
@@ -2107,78 +2066,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   background: linear-gradient(90deg, var(--c-lime), var(--c-yellow) 45%, var(--c-red));
 }
 
-/* Driven by a class rather than mount/unmount, so it can never strand an
-   invisible full-screen layer over the page. */
-.sheet {
-  position: fixed;
-  inset: 0;
-  z-index: 210;
-  background: var(--surface);
-  padding: calc(var(--nav-h) + 2rem) 1.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-16px);
-  transition: opacity 0.3s var(--ease), transform 0.32s var(--ease), visibility 0s linear 0.32s;
-}
-
-.sheet.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  transition: opacity 0.3s var(--ease), transform 0.32s var(--ease), visibility 0s;
-}
-
-/* The links are visible by default and the stagger is layered on as an
-   animation. If the animation never runs, the menu still reads correctly —
-   the opposite arrangement would hide the navigation on any failure. */
-.sheet__item {
-  position: relative;
-  z-index: 1;
-}
-
-.sheet.is-open .sheet__item {
-  animation: sheet-item-in 0.42s var(--ease) both;
-  animation-delay: calc(60ms + var(--i, 0) * 50ms);
-}
-
-@keyframes sheet-item-in {
-  from { opacity: 0; transform: translateX(-18px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet.is-open .sheet__item { animation: none; }
-}
-
-.sheet__link {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 10vw, 3.2rem);
-  text-transform: uppercase;
-  line-height: 1.1;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--ink);
-}
-
-.sheet__link i {
-  font-style: normal;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--dot, var(--c-lime));
-  flex: none;
-}
-
-.sheet__link.is-active { color: var(--c-red); }
 
 /* --------------------------------------------------------------------------
    Hero
@@ -2732,7 +2619,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
      since green is lighter than ink was. */
   background: var(--c-green);
   color: rgba(255, 255, 255, 0.82);
-  padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 0;
   position: relative;
   overflow: hidden;
 }
@@ -3815,10 +3702,12 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 .theme__opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; border-radius: 50%; }
 
-.sheet .theme { width: 100%; border-radius: var(--r-md); }
-.sheet .theme__opt { flex: 1; width: auto; height: 46px; }
+/* The theme control inside the More sheet: full width and 46px tall, so
+   it is a touch target rather than the compact pill the desktop bar uses. */
+.msheet__foot .theme { width: 100%; border-radius: var(--r-md); }
+.msheet__foot .theme__opt { flex: 1; width: auto; height: 46px; }
 /* A third of the control, whatever the sheet is wide. */
-.sheet .theme__thumb {
+.msheet__foot .theme__thumb {
   width: 33.333%;
   height: 46px;
   margin-top: -23px;
@@ -3836,8 +3725,8 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 .amb {
   position: fixed;
-  left: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
+  left: var(--float-b);
+  bottom: calc(var(--float-b) + var(--tabbar-h));
   z-index: 200;
   display: flex;
   align-items: center;
@@ -3990,7 +3879,6 @@ textarea.input { resize: vertical; min-height: 130px; }
    ========================================================================== */
 
 .searchbtn {
-  display: none;
   align-items: center;
   gap: 0.45rem;
   height: 34px;
@@ -4003,8 +3891,6 @@ textarea.input { resize: vertical; min-height: 130px; }
   font-weight: 600;
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
-
-@media (min-width: 920px) { .searchbtn { display: inline-flex; } }
 
 /* The bar gained a search button and a three-way theme control, and those
    two together need about 160px that the 920px breakpoint was never sized
@@ -4019,15 +3905,6 @@ textarea.input { resize: vertical; min-height: 130px; }
 .searchbtn__hint { letter-spacing: 0.01em; }
 
 /* On a phone it lives in the menu sheet, full width, with the label showing. */
-.sheet .searchbtn {
-  display: inline-flex;
-  width: 100%;
-  justify-content: center;
-  height: 46px;
-  border-radius: var(--r-md);
-  font-size: 0.95rem;
-}
-
 .sdlg {
   width: min(640px, calc(100vw - 2rem));
   padding: 0;
@@ -4244,8 +4121,8 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 .fv {
   position: fixed;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: calc(clamp(1rem, 3vw, 2rem) + 46px + 0.75rem);
+  right: var(--float-b);
+  bottom: calc(var(--float-b) + var(--tabbar-h) + 46px + 0.75rem);
   z-index: 205;
   width: min(30ch, calc(100vw - 2rem));
   padding: 1.05rem 2.2rem 1.15rem 1.15rem;
@@ -4604,4 +4481,324 @@ textarea.input { resize: vertical; min-height: 130px; }
    is held clear of the opposite edge. */
 @media (max-width: 420px) {
   .amb__name { font-size: 0.72rem; }
+}
+
+/* ==========================================================================
+   The phone, as an app
+   ==========================================================================
+
+   Below 920px the site stops behaving like a page with a menu in the corner
+   and starts behaving like an app: a fixed bar of destinations along the
+   bottom, a sheet that slides up from it, and every floating control
+   stacked above the bar instead of underneath it.
+
+   One number drives all of that. --tabbar-h is the bar's real height
+   including whatever the phone reserves for its own home indicator, and it
+   is 0 the moment the top bar takes over at 920px. Anything pinned to the
+   bottom of the window adds it, so none of them has to know the bar exists.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* The inset every floating control already used, lifted into a token so
+     the bar can push all of them up at once. */
+  --float-b: clamp(1rem, 3vw, 2rem);
+  --tabbar-h: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 920px) {
+  :root { --tabbar-h: 0px; }
+}
+
+/* --------------------------------------------------------------------------
+   The bar
+   -------------------------------------------------------------------------- */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 202;
+  height: var(--tabbar-h);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--line);
+  /* --bg, not --surface: in dark these differ, and the active red label
+     measures 4.39:1 on --surface — under AA before a photograph is even
+     involved. On --bg it is 4.99:1.
+
+     The frost is deliberately thin. Measured against the Gallery, where
+     photographs run under the bar edge to edge, an 82% bar dropped the
+     labels to 4.37:1 in light and 3.57:1 in dark: the backdrop swings far
+     enough that no label colour survives it. At 96% the worst backdrop the
+     bar can show is within a few percent of --bg, every label clears 4.5:1,
+     and the blur still picks up enough colour to say there is something
+     behind it. Legibility wins the trade. */
+  background: var(--bg);
+  box-shadow: 0 -6px 24px rgba(20, 21, 15, 0.06);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .tabbar {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+@media (min-width: 920px) { .tabbar { display: none; } }
+
+.tabbar__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: stretch;
+  height: 3.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabbar__cell { display: flex; }
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-3);
+  cursor: pointer;
+  /* The grey flash Android paints over a tapped link is the one thing that
+     most says "web page in a browser". The pill below is the feedback. */
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.18s ease;
+}
+
+.tab__ico {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The lit pill behind the active icon, in that page's own colour. Drawn as
+   a pseudo-element so it can scale from nothing without moving the icon. */
+.tab__ico::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.tab__ico svg { position: relative; }
+
+.tab__label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab.is-active { color: var(--tint); }
+.tab.is-active .tab__ico::before { transform: scale(1); opacity: 1; }
+
+.tab:active .tab__ico { transform: scale(0.88); }
+
+.tab:focus-visible {
+  outline: 2px solid var(--c-red);
+  outline-offset: -3px;
+  border-radius: var(--r-sm);
+}
+
+/* --------------------------------------------------------------------------
+   The More sheet
+   -------------------------------------------------------------------------- */
+
+.msheet__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: rgba(14, 16, 11, 0.5);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.msheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 311;
+  max-height: 86vh;
+  overflow-y: auto;
+  /* Scrolling to the end of the sheet must not then start scrolling the
+     page behind it — the giveaway that a sheet is just a div. */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.6rem 1.15rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.4rem 1.4rem 0 0;
+  background: var(--surface);
+  box-shadow: 0 -16px 50px rgba(20, 21, 15, 0.26);
+  /* Dragged by the grip, so the browser must not claim the gesture first. */
+  touch-action: pan-y;
+}
+
+.msheet:focus { outline: none; }
+
+.msheet__grip {
+  display: block;
+  width: 2.4rem;
+  height: 0.28rem;
+  margin: 0.25rem auto 0.9rem;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.msheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.msheet__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 2.5.8: 24px is the floor and this clears it with room to spare. */
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.msheet__x:active { transform: scale(0.92); }
+.msheet__x:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+
+.msheet__list { margin: 0; padding: 0; list-style: none; }
+
+.msheet__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.8rem 0.7rem;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.16s ease;
+}
+
+.msheet__link:active { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+
+.msheet__link.is-active {
+  background: color-mix(in srgb, var(--dot) 13%, transparent);
+}
+
+.msheet__dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.msheet__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.msheet__name { font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.msheet__desc { font-size: 0.8rem; line-height: 1.35; color: var(--ink-3); }
+
+.msheet__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   Getting out of the bar's way
+   -------------------------------------------------------------------------- */
+
+.foot { padding-bottom: calc(2rem + var(--tabbar-h)); }
+
+/* The search button is in the top bar on a phone now that the burger has
+   gone, as the icon alone — the title bar has one job and the word "Search"
+   beside a magnifier is not it. */
+.searchbtn { display: inline-flex; }
+@media (max-width: 919px) {
+  .searchbtn {
+    width: 2.4rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+  }
+  .searchbtn .searchbtn__hint { display: none; }
+}
+
+/* The Goods banner. A panoramic ratio only works where there is width to
+   be panoramic in; below 720px the photograph stops dictating the height
+   and the headline sitting on it does instead. */
+.goods__banner { aspect-ratio: 21 / 9; }
+
+@media (max-width: 719px) {
+  .goods__banner {
+    aspect-ratio: auto;
+    min-height: 23rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Touch feel
+   --------------------------------------------------------------------------
+   Two things that mark a page as a web page rather than an app, both of
+   them only visible on a touch screen.
+
+   The first is the translucent grey box the browser paints over whatever
+   you just tapped. No native control does that, and it fires on every link
+   in the page including the ones inside photographs.
+
+   The second is the absence of any press state at all. The site's buttons
+   lift on hover and settle on :active, which is the right behaviour for a
+   pointer and no behaviour whatsoever for a finger — there is no hover to
+   come down from. On touch they take a press instead.
+   -------------------------------------------------------------------------- */
+
+@media (hover: none) {
+  a,
+  button,
+  summary,
+  label,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active,
+  .chip:active,
+  .searchbtn:active {
+    transform: scale(0.96);
+  }
 }
