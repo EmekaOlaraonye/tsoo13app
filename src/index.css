@@ -2159,12 +2159,26 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   .hero__intro { max-width: 560px; margin-inline: auto; }
 }
 
+/* The lockup is 320px at its floor, and a phone's column is 350px at
+   390px wide. Flush left, that left 30px of slack on one side only, so it
+   did not read as left-aligned — it read as centred and missed by 15px.
+   (The artwork itself is square in its file: ink spans 6..793 of 800, so
+   the centre is half a pixel off, which is not this.)
+
+   Centred is the default now and the flush-left version belongs to the
+   two-column hero, which only exists from 960px up. Below that the hero
+   is one stacked column and a masthead sitting in the middle of it is
+   what it should always have been. */
 .hero__logo {
   display: block;
   width: clamp(320px, 40vw, 400px);
   max-width: 100%;
-  margin-inline: 0;
+  margin-inline: auto;
   mix-blend-mode: multiply;
+}
+
+@media (min-width: 960px) {
+  .hero__logo { margin-inline: 0; }
 }
 
 .hero__frame {
