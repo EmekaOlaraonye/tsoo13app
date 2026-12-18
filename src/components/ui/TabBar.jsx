@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Home, Sprout, Bag, Chat, Grid, Close, ChevronDown } from './Icons';
 import ThemeToggle from './ThemeToggle';
+import AmbienceRow from './AmbienceRow';
 import { PAGES } from '../../siteMapData';
 
 /**
@@ -210,6 +211,10 @@ const TabBar = () => {
               </ul>
 
               <div className="msheet__foot">
+                {/* The sound control lives here on a phone rather than
+                    floating over the page. Renders nothing if there is no
+                    audio to play. */}
+                <AmbienceRow />
                 <ThemeToggle />
               </div>
             </motion.div>

@@ -3760,7 +3760,11 @@ textarea.input { resize: vertical; min-height: 130px; }
    sized to its own content rather than stretched across the sheet. Full
    width made one orange thumb the heaviest thing on a screen of thin
    list rows. */
-.msheet__foot .theme { width: auto; border-radius: 999px; }
+/* align-self, because the foot is a stretch column so the sound row above
+   can run full width — without this the pill stretches with it while its
+   three options stay 3.6rem each, and the thumb (a third of the control)
+   detaches and slides off to the right. */
+.msheet__foot .theme { width: auto; align-self: center; border-radius: 999px; }
 .msheet__foot .theme__opt { flex: none; width: 3.6rem; height: 46px; }
 /* A third of the control, whatever the three options come to. */
 .msheet__foot .theme__thumb {
@@ -4927,3 +4931,71 @@ textarea.input { resize: vertical; min-height: 130px; }
      four of them a short row. Narrower fits more of the set on screen. */
   .team__shots--sheet.rail { --rail-w: 62%; }
 }
+
+/* ==========================================================================
+   Ambient sound on a phone
+   ==========================================================================
+
+   The corner pill goes away below 920px. Measured on the Team page, it
+   sat on top of body text at eight of eleven scroll positions — a fixed
+   control in the bottom-left corner is harmless beside a narrow column
+   and lands squarely on one that runs the full width of the screen.
+   Dismissing its label did not help; the 50px circle covered the same
+   eight places, just less of each. It moves into the More sheet instead,
+   where the theme control already is, and where a preference belongs.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 919px) {
+  .amb { display: none; }
+}
+
+.msheet__foot {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.ambrow { display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Same 3rem row as a destination above it, so the sheet reads as one list
+   of things rather than a list and then a control panel. */
+.ambrow__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.65rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.16s ease;
+}
+
+.ambrow__btn:active { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.ambrow__btn:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; }
+
+.ambrow__ico { display: inline-flex; color: var(--ink-3); }
+.ambrow__name { flex: 1; min-width: 0; text-align: left; }
+
+/* The word, not just a lit glyph. The sheet may be covering the thing you
+   were listening to, so "On" has to be readable without hearing it. */
+.ambrow__state {
+  flex: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ambrow__state.is-on { color: var(--c-green-text); }
+
+.ambrow__vol { display: flex; padding: 0 0.65rem 0.3rem; }
+.ambrow__vol input[type='range'] { width: 100%; accent-color: var(--c-green); }

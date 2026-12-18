@@ -9,6 +9,7 @@ import FirstVisit from './ui/FirstVisit';
 import TabBar from './ui/TabBar';
 import { titleFor } from '../routeMeta';
 import Ambience from './ui/Ambience';
+import AmbienceProvider from './ui/AmbienceProvider';
 import CardTilt from './ui/CardTilt';
 
 /**
@@ -67,7 +68,11 @@ const Layout = () => {
   }, [pathname, hash]);
 
   return (
-    <>
+    /* Holds the one <audio> element and the on/off state. Both controls —
+       the corner pill on a wide screen, the row in the More sheet on a
+       phone — are views on it, so there is never a second loop playing
+       over the first. */
+    <AmbienceProvider>
       {/* First stop for anyone on a keyboard: hidden until focused. */}
       <a href="#main" className="skip">Skip to the content</a>
       <Navbar />
@@ -91,13 +96,14 @@ const Layout = () => {
           bar across the top is already doing this job. */}
       <TabBar />
       <ToTop />
-      {/* Renders nothing until siteConfig.AMBIENCE.src points at a file. */}
+      {/* Renders nothing until siteConfig.AMBIENCE.src points at a file,
+          and nothing at all below 920px, where it is in the More sheet. */}
       <Ambience />
       {/* Mounts one delegated pointer listener; renders nothing. */}
       <CardTilt />
       {/* Renders nothing for anyone who has been here before. */}
       <FirstVisit />
-    </>
+    </AmbienceProvider>
   );
 };
 
