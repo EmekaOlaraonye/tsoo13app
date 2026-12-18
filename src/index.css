@@ -373,14 +373,20 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    Layout primitives
    -------------------------------------------------------------------------- */
 
+/* The gutter between the page's content and the edge of the screen. It
+   lives in a token because the horizontal rails have to cancel it exactly
+   — a rail runs to both edges of the screen, which means a negative margin
+   of precisely this and a padding of precisely this back again. Two places
+   guessing the same number would drift the first time one changed. */
+:root { --page-pad: 1.5rem; }
+@media (min-width: 768px) { :root { --page-pad: 2.5rem; } }
+
 .wrap {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--page-pad);
 }
-
-@media (min-width: 768px) { .wrap { padding: 0 2.5rem; } }
 
 .section {
   position: relative;
@@ -2932,13 +2938,13 @@ textarea.input { resize: vertical; min-height: 130px; }
        adapts automatically instead of overlapping content. */
     --r-lg: 1.25rem;
     --r-xl: 1.5rem;
+    --page-pad: 1.25rem;
   }
 
   /* No decorative circle should be able to outgrow the viewport and
      cover text or buttons underneath it. */
   .blob { max-width: 58vw; max-height: 58vw; }
 
-  .wrap { padding: 0 1.25rem; }
   .nav__inner { padding: 0 1.25rem; }
   .section { padding: 4rem 0; }
   .section--top { padding-top: calc(var(--nav-h) + 2.5rem); }
@@ -4834,4 +4840,65 @@ textarea.input { resize: vertical; min-height: 130px; }
   .searchbtn:active {
     transform: scale(0.96);
   }
+}
+
+/* ==========================================================================
+   Rails — card rows that scroll sideways on a phone
+   ==========================================================================
+
+   Applied on top of a grid, not instead of one. Above 720px the element
+   keeps whatever grid it already had and none of this applies; below it,
+   flex takes over and the row scrolls.
+
+   Deliberately no gap here. Every element this is applied to already sets
+   one that suits its own cards, and `gap` means the same thing to flex as
+   it does to grid, so the tuned value carries over untouched.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 719px) {
+  .rail {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* proximity, not mandatory: mandatory fights a finger that meant to
+       flick past two cards and drags it back to the nearest one. */
+    scroll-snap-type: x proximity;
+
+    /* Out to both edges of the screen and back in again. A row that stops
+       at the text margin reads as a clipped grid; one that runs off the
+       edge reads as something you can pull. The two values have to cancel
+       exactly, which is what --page-pad is for. */
+    margin-inline: calc(var(--page-pad) * -1);
+    padding-inline: var(--page-pad);
+    /* So a snapped card lands on the text margin rather than the screen
+       edge, and the row lines up with the heading above it. */
+    scroll-padding-inline: var(--page-pad);
+
+    /* Top: room for the focus ring and the cards' own shadows, which a
+       scroll container clips. Bottom: room for the scrollbar. */
+    padding-block: 4px 1rem;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    /* Reaching the end of a rail must not start dragging the page
+       sideways, or the whole layout rubber-bands under the finger. */
+    overscroll-behavior-x: contain;
+  }
+
+  /* Not 100%: the slice of the next card past the right edge is the only
+     thing telling you the row continues, and it does that better than
+     arrows or dots would. */
+  .rail > * {
+    flex: 0 0 var(--rail-w, 78%);
+    scroll-snap-align: start;
+  }
+
+  .rail:focus-visible {
+    outline: 2px solid var(--c-red);
+    outline-offset: 2px;
+    border-radius: var(--r-md);
+  }
+
+  /* Square frames, so 78% of the screen would be a 300px-tall block and
+     four of them a short row. Narrower fits more of the set on screen. */
+  .team__shots--sheet.rail { --rail-w: 62%; }
 }

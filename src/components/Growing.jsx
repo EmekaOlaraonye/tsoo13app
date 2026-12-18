@@ -3,6 +3,7 @@ import SectionHead from './ui/SectionHead';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 import Photo from './ui/Photo';
+import Rail from './ui/Rail';
 
 /**
  * How the crop is actually grown.
@@ -57,14 +58,14 @@ const Growing = ({ standalone = false }) => (
         lede="The crop never goes in the ground. Every plant stands in its own bag of substrate with a drip line run to it, so water and feed are measured to the plant instead of poured at a field. No soil also means no soil-borne disease carried from one crop into the next. The water comes off our own borehole — it is printed on the front of every bag."
       />
 
-      <div className="dlv__row dlv__row--four">
+      <Rail className="dlv__row dlv__row--four" label="Four steps in how the crop is grown">
         {steps.map((step, i) => (
           <Reveal key={step.src} variant="scale" delay={0.06 * i} className="dlv__tile">
             <Photo src={step.src} alt={step.alt} />
             <span className="dlv__cap">{step.caption}</span>
           </Reveal>
         ))}
-      </div>
+      </Rail>
 
       {/* The paragraph that used to sit under these four photographs ("we
           have run it this way long enough to teach it...") came out on

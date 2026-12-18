@@ -2,6 +2,7 @@ import Reveal from './ui/Reveal';
 import SectionHead from './ui/SectionHead';
 import Photo from './ui/Photo';
 import NextUp from './ui/NextUp';
+import Rail from './ui/Rail';
 import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 
@@ -299,7 +300,7 @@ const TheTeam = () => (
           </p>
         </Reveal>
 
-        <div className="team__shots team__shots--sheet">
+        <Rail className="team__shots team__shots--sheet" label="Twelve photographs from around the farm">
           {workShots.map((shot, i) => (
             <Reveal key={shot.src} delay={(i % 4) * 0.05} variant="scale" className="team__shot">
               <Photo src={shot.src} alt={shot.alt} />
@@ -309,7 +310,7 @@ const TheTeam = () => (
               </span>
             </Reveal>
           ))}
-        </div>
+        </Rail>
 
         <NextUp
           to="/journey"

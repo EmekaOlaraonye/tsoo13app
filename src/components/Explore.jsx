@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Rail from './ui/Rail';
 import Reveal from './ui/Reveal';
 import SectionHead from './ui/SectionHead';
 import { Blob } from './ui/Blobs';
@@ -81,11 +82,11 @@ const Explore = () => {
           lede="Five ways into the rest of it."
         />
 
-        <div className="grid grid--4">
+        <Rail className="grid grid--4" label="Other pages on the site">
           {destinations.map((item, i) => (
             <DestinationCard key={item.to} item={item} index={i} />
           ))}
-        </div>
+        </Rail>
       </div>
     </section>
   );
