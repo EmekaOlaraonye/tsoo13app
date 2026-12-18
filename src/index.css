@@ -1965,8 +1965,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 /* The word confirms what the glow is asking for. Held at opacity 0 rather
    than display:none so revealing it never shifts the bar. */
 .nav__home-hint {
-  /* Shown at every width. The phone bar is only a mark and a burger, so
-     there is room, and a touch screen has no hover to fall back on. */
+  /* Desktop only. A touch screen has no hover, so the word used to carry
+     the affordance on a phone too — but the tab bar now has a Home tab of
+     its own, and two Home labels on one screen is one too many. Hidden
+     below the width where the tab bar takes over. */
   display: inline;
   /* Shown at all times on an inner page, not on hover: people were not
      clicking a mark they had no reason to read as a button. */
@@ -1984,6 +1986,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .nav__home--cta:hover .nav__home-hint,
 .nav__home--cta:focus-visible .nav__home-hint { color: var(--c-red); }
+
+@media (max-width: 919px) {
+  .nav__home-hint { display: none; }
+}
 
 /* Someone who has asked for less motion still needs the affordance, so the
    glow stops moving rather than disappearing. */
