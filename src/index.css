@@ -3741,11 +3741,14 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 .theme__opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: -2px; border-radius: 50%; }
 
-/* The theme control inside the More sheet: full width and 46px tall, so
-   it is a touch target rather than the compact pill the desktop bar uses. */
-.msheet__foot .theme { width: 100%; border-radius: var(--r-md); }
-.msheet__foot .theme__opt { flex: 1; width: auto; height: 46px; }
-/* A third of the control, whatever the sheet is wide. */
+/* The theme control inside the More sheet. 46px tall, because a finger
+   needs that and the desktop bar's compact pill does not give it — but
+   sized to its own content rather than stretched across the sheet. Full
+   width made one orange thumb the heaviest thing on a screen of thin
+   list rows. */
+.msheet__foot .theme { width: auto; border-radius: 999px; }
+.msheet__foot .theme__opt { flex: none; width: 3.6rem; height: 46px; }
+/* A third of the control, whatever the three options come to. */
 .msheet__foot .theme__thumb {
   width: 33.333%;
   height: 46px;
@@ -4707,7 +4710,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   display: block;
   width: 2.4rem;
   height: 0.28rem;
-  margin: 0.25rem auto 0.9rem;
+  margin: 0.25rem auto 0.7rem;
   border-radius: 999px;
   background: var(--line-strong);
 }
@@ -4717,7 +4720,7 @@ textarea.input { resize: vertical; min-height: 130px; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.15rem;
 }
 
 .msheet__x {
@@ -4740,41 +4743,49 @@ textarea.input { resize: vertical; min-height: 130px; }
 
 .msheet__list { margin: 0; padding: 0; list-style: none; }
 
+/* One line, one destination. 3rem is above the 24px minimum target with
+   room to spare and still fits all six on a third of the screen. */
 .msheet__link {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.8rem;
-  padding: 0.8rem 0.7rem;
+  min-height: 3rem;
+  padding: 0 0.65rem;
   border-radius: var(--r-sm);
   color: var(--ink);
+  font-weight: 600;
+  font-size: 1.02rem;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.16s ease;
 }
 
 .msheet__link:active { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 
-.msheet__link.is-active {
-  background: color-mix(in srgb, var(--dot) 13%, transparent);
-}
+.msheet__link.is-active { background: color-mix(in srgb, var(--dot) 14%, transparent); }
 
 .msheet__dot {
   flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-top: 0.42rem;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
   background: var(--dot);
 }
 
-.msheet__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.msheet__name { font-weight: 700; font-size: 1rem; line-height: 1.25; }
-.msheet__desc { font-size: 0.8rem; line-height: 1.35; color: var(--ink-3); }
+.msheet__name { flex: 1; min-width: 0; }
+
+/* The row's "this goes somewhere". ChevronDown turned a quarter, rather
+   than a sixth near-identical arrow in the icon file. */
+.msheet__go {
+  flex: none;
+  color: var(--ink-3);
+  transform: rotate(-90deg);
+}
 
 .msheet__foot {
   display: flex;
   justify-content: center;
-  margin-top: 1rem;
-  padding-top: 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--line);
 }
 

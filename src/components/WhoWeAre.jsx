@@ -4,6 +4,7 @@ import { Blob } from './ui/Blobs';
 import { Tomato } from './ui/Tomato';
 import { Arrow } from './ui/Icons';
 import Photo from './ui/Photo';
+import Rail from './ui/Rail';
 import CountUp from './ui/CountUp';
 
 const pillars = [
@@ -113,11 +114,18 @@ const WhoWeAre = () => (
         </Reveal>
       </div>
 
-      <div className="grid grid--3">
+      {/* Sideways on a phone, like the other card rows. The reservation
+          about doing it here was that these three are the whole of what
+          the company says it does, and a swipe hides two of them — but
+          they are numbered 01, 02, 03, so the first card on screen already
+          says there are others. That is the affordance the photograph
+          rails get from a peeking edge alone, and here it is in the
+          artwork. */}
+      <Rail className="grid grid--3" label="Three things we do: grow it, move it, build it">
         {pillars.map((item, i) => (
           <PillarCard key={item.n} item={item} index={i} />
         ))}
-      </div>
+      </Rail>
 
       <Reveal delay={0.2} style={{ marginTop: '2.5rem' }}>
         {/* One button, and it says where it goes. Setho's call: this should

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Home, Sprout, Bag, Chat, Grid, Close } from './Icons';
+import { Home, Sprout, Bag, Chat, Grid, Close, ChevronDown } from './Icons';
 import ThemeToggle from './ThemeToggle';
 import { PAGES } from '../../siteMapData';
 
@@ -186,6 +186,12 @@ const TabBar = () => {
                 </button>
               </div>
 
+              {/* Labels only. These six carried their site-map sentence
+                  for a while and it turned a menu into a wall of prose —
+                  six rows of three lines each, filling the screen to say
+                  six words. A menu's job is to list where you can go. The
+                  sentences still exist where they belong, on the site map
+                  and in the desktop bar's hover caption. */}
               <ul className="msheet__list">
                 {MORE.map((p) => (
                   <li key={p.to}>
@@ -196,10 +202,8 @@ const TabBar = () => {
                       className={({ isActive }) => `msheet__link${isActive ? ' is-active' : ''}`}
                     >
                       <span className="msheet__dot" aria-hidden="true" />
-                      <span className="msheet__text">
-                        <span className="msheet__name">{p.label}</span>
-                        <span className="msheet__desc">{p.desc}</span>
-                      </span>
+                      <span className="msheet__name">{p.label}</span>
+                      <ChevronDown className="msheet__go" size={16} aria-hidden="true" />
                     </NavLink>
                   </li>
                 ))}
