@@ -2865,6 +2865,53 @@ textarea.input { resize: vertical; min-height: 130px; }
   .news-grid .is-lead .card__title { font-size: clamp(1.9rem, 3vw, 2.5rem); }
 }
 
+/* On a phone the feed is ten stories deep, and ten full-bleed cards is
+   eleven screens of scrolling. So the first story keeps the big treatment
+   and every one after it becomes a row: thumbnail on the left, words on
+   the right — the shape every news app settles on below its lead. Scoped
+   to .news-grid; the same .card is used on five other pages and must not
+   move. Below 720px, matching the width where the rails take over. */
+@media (max-width: 719px) {
+  /* The lead keeps its photo, just a little less of it. */
+  .news-grid > *:first-child .card__media { aspect-ratio: 16 / 10; }
+
+  .news-grid > * + * .card { flex-direction: row; }
+
+  .news-grid > * + * .card__media {
+    flex: 0 0 7.25rem;
+    aspect-ratio: auto;
+  }
+
+  /* No room for either beside a 116px thumbnail. The category still reads
+     off the filter row at the top of the page. */
+  .news-grid > * + * .card__arrow,
+  .news-grid > * + * .card__media .chip { display: none; }
+
+  .news-grid > * + * .card__body {
+    padding: 0.85rem 1rem;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .news-grid > * + * .card__title { font-size: 1.05rem; line-height: 1.14; }
+
+  /* The rule is a flourish that needs a wide card to read as one. */
+  .news-grid > * + * .card__rule { display: none; }
+
+  /* Two lines of the story, then the title and the source carry it. */
+  .news-grid > * + * .card__body .body-sm {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .news-grid > * + * .card__source { margin-top: 0.1rem; font-size: 0.72rem; }
+}
+
 /* Gallery mosaic */
 .mosaic { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
 
